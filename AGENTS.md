@@ -77,7 +77,7 @@ CJK fonts for the OGP images: `_find_cjk_fonts()` (scripts/build.py) resolves fo
 - `index.html` — generated from the template by replacing the placeholders
 - `species/{ID}/index.html` — per-species page (JSON-LD + OGP + share buttons + 5 hreflang links)
 - `species/{ID}/ogp.png` — per-species OGP image (onomatopoeia in 4 languages, a font per CJK language)
-- `sitemap.xml` — top page only (species pages are excluded for indexing efficiency)
+- `sitemap.xml` — top page only
 - `ogp.png` — top page OGP image (generated with Pillow, reflects the species and language counts)
 - `icon-192.png` / `icon-512.png` — PNG icons for the PWA (generated with Pillow from `favicon.svg`, `purpose: "any maskable"`)
 - `manifest.json` — PWA manifest (registers `lang`, `scope`, and SVG + 192/512 PNG in the `icons` array)
@@ -259,7 +259,6 @@ The detail page is self-contained and switches between 4 languages. When `applyL
   - The SearchAction `urlTemplate` is `https://koe-zukan.semnil.com/?q={search_term_string}`; the index.html JS takes `?q=`, puts it in the search box and runs `onSearch()`. A change to the SearchAction or to the name of the query parameter changes the JSON-LD and the `?q=` handling together
   - Species page: `@type: Article` (headline / description / url / publisher). Strings are escaped with `_json_for_script()` (`<`/`>`/`&` to `\u003c` etc.)
 - Sitemap: `dist/sitemap.xml` has only the top page URL. Species pages can be discovered through internal links (modal → species page + related species) but are not in the sitemap
-  - Reason: excluded because species pages produced a large number of "Crawled - currently not indexed" entries (the policy of commit `8f76bf3`)
   - A change to `generate_sitemap()` keeps the sitemap to the top page
 - meta description / OGP / Twitter Card are set on both pages. og:locale is `ja_JP` in the initial HTML, and JS rewrites it to `ja_JP` / `en_US` / `ko_KR` / `zh_CN` for the selected language
 
