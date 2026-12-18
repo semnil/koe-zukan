@@ -43,8 +43,6 @@ graph LR
   root --> tests["tests/"]
   tests --> testbuild["test_build.py<br>build.py unit tests (pytest)"]
   tests --> testfrontend["test_frontend.mjs<br>frontend logic tests (node --test)"]
-  root --> docs["docs/"]
-  docs --> decisions["decisions/<br>decision records (closed decisions, their reasons and the alternatives turned down)"]
   root --> dist["dist/<br>build output (GitHub Pages deploy target, gitignored)"]
   dist --> distindex["index.html<br>generated from the template (placeholders replaced)"]
   dist --> animalsjson["animals.json"]
@@ -79,7 +77,7 @@ CJK fonts for the OGP images: `_find_cjk_fonts()` (scripts/build.py) resolves fo
 - `index.html` — generated from the template by replacing the placeholders
 - `species/{ID}/index.html` — per-species page (JSON-LD + OGP + share buttons + 5 hreflang links)
 - `species/{ID}/ogp.png` — per-species OGP image (onomatopoeia in 4 languages, a font per CJK language)
-- `sitemap.xml` — top page only (species pages are excluded for indexing efficiency)
+- `sitemap.xml` — top page only
 - `ogp.png` — top page OGP image (generated with Pillow, reflects the species and language counts)
 - `icon-192.png` / `icon-512.png` — PNG icons for the PWA (generated with Pillow from `favicon.svg`, `purpose: "any maskable"`)
 - `manifest.json` — PWA manifest (registers `lang`, `scope`, and SVG + 192/512 PNG in the `icons` array)
@@ -204,7 +202,7 @@ In English: ID, Japanese name, phylum, class, order, family, has a voice, onomat
 | Related species | None | None | Yes |
 | Detail link | Yes (inside the modal) | Yes ("View detail page →") | — (this page) |
 
-A new content element goes on the species page unless there is a reason to put it on another layer. The purpose of each layer is in `docs/decisions/seo.md`.
+Each layer has its own purpose: the card is for scanning the list, the modal is a light preview, and the species page is the detail page for search engines. A new content element goes on the species page unless there is a reason to put it on another layer.
 
 ### Multilingual UI constants (index.html)
 
@@ -261,8 +259,7 @@ The detail page is self-contained and switches between 4 languages. When `applyL
   - The SearchAction `urlTemplate` is `https://koe-zukan.semnil.com/?q={search_term_string}`; the index.html JS takes `?q=`, puts it in the search box and runs `onSearch()`. A change to the SearchAction or to the name of the query parameter changes the JSON-LD and the `?q=` handling together
   - Species page: `@type: Article` (headline / description / url / publisher). Strings are escaped with `_json_for_script()` (`<`/`>`/`&` to `\u003c` etc.)
 - Sitemap: `dist/sitemap.xml` has only the top page URL. Species pages can be discovered through internal links (modal → species page + related species) but are not in the sitemap
-  - Reason: excluded because species pages produced a large number of "Crawled - currently not indexed" entries (the policy of commit `8f76bf3`)
-  - A change to `generate_sitemap()` keeps the sitemap to the top page. The condition for reopening this is in `docs/decisions/seo.md`
+  - A change to `generate_sitemap()` keeps the sitemap to the top page
 - meta description / OGP / Twitter Card are set on both pages. og:locale is `ja_JP` in the initial HTML, and JS rewrites it to `ja_JP` / `en_US` / `ko_KR` / `zh_CN` for the selected language
 
 ### Accessibility
@@ -357,6 +354,6 @@ python3 -m pytest tests/test_build.py --cov=scripts --cov-report=term-missing
 
 ## Documents
 
-- **Override of the global CLAUDE.md's 「ドキュメント」 language rule**: this file is written entirely in English, and `README.md` is maintained in English with its Japanese counterpart `README.ja.md` (same sections in the same order, cross-linked at the top). The decision records under `docs/decisions/` are written in English with a Japanese counterpart `<name>.ja.md` (same sections in the same order, cross-linked at the top)
-- Decision records: closed decisions, their reasons, the alternatives turned down and the conditions for reopening them are in `docs/decisions/`. The sections above describe the current state only
+- **Override of the global CLAUDE.md's 「ドキュメント」 language rule**: this file is written entirely in English, and `README.md` is maintained in English with its Japanese counterpart `README.ja.md` (same sections in the same order, cross-linked at the top).
+- The documents describe the site as it is. Closed decisions, their reasons, the alternatives turned down and what led to them are not written in this repository
 - Comments and docstrings in the code are written in English. An Excel sheet name in a comment stays in Japanese as it is, with an English gloss, because the code opens the sheets by those names (e.g. `wb["名称マッピング"]`)
