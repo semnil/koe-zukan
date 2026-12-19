@@ -672,19 +672,23 @@ const VOICE_METHOD_EN = {
 let animals = [];
 let fuse = null;
 let activeClass = null;
-let displayLang = (() => {
-  // URL ?lang= takes precedence over navigator.language so shared links
-  // preserve the sender's chosen display language (H5). English is the
-  // fallback for unsupported locales — assuming Japanese for a French or
-  // German visitor displays Kanji they cannot read; English serves as the
-  // best-effort lingua franca for non-CJK languages.
-  const urlLang = new URL(location).searchParams.get("lang");
-  if (urlLang && LANG_LABELS.hasOwnProperty(urlLang)) return urlLang;
+// The language a page opened without ?lang= shows. English is the fallback
+// for unsupported locales — assuming Japanese for a French or German visitor
+// displays Kanji they cannot read; English serves as the best-effort lingua
+// franca for non-CJK languages.
+function browserLang() {
   const lang = (navigator.language || "").toLowerCase();
   if (lang.startsWith("ja")) return "ja";
   if (lang.startsWith("ko")) return "ko";
   if (lang.startsWith("zh")) return "zh";
   return "en";
+}
+let displayLang = (() => {
+  // URL ?lang= takes precedence over navigator.language so shared links
+  // preserve the sender's chosen display language (H5).
+  const urlLang = new URL(location).searchParams.get("lang");
+  if (urlLang && LANG_LABELS.hasOwnProperty(urlLang)) return urlLang;
+  return browserLang();
 })();
 
 function applyDisplayLang(code) {
@@ -997,8 +1001,10 @@ function renderResults(results) {
   }).join("");
 }
 
+// ?lang= only when the display language differs from the one the species page
+// would pick from the browser without it (the same rule as withLang() there).
 function speciesHref(a) {
-  return `/species/${a.id}/${displayLang === "ja" ? "" : "?lang=" + encodeURIComponent(displayLang)}`;
+  return `/species/${a.id}/${displayLang === browserLang() ? "" : "?lang=" + encodeURIComponent(displayLang)}`;
 }
 
 let _modalOpener = null;
