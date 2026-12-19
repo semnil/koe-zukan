@@ -296,6 +296,14 @@ class TestGenerateSpeciesPages:
         page = (tmp_path / "species" / "B001" / "index.html").read_text(encoding="utf-8")
         assert '"@type": "Article"' in page
         assert '"@context": "https://schema.org"' in page
+        ld = json.loads(re.search(
+            r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', page, re.DOTALL,
+        ).group(1))
+        # Google's Rich Results Test reports an Article without author or image
+        assert ld["image"] == f"{build.SITE_URL}/species/B001/ogp.png"
+        assert ld["author"] == {
+            "@type": "Organization", "name": "動物の鳴き声図鑑", "url": f"{build.SITE_URL}/",
+        }
 
     def test_species_page_onomatopoeia_section(self, tmp_path):
         animal = self._make_animal()
@@ -835,6 +843,10 @@ class TestBuildIntegration:
                 data = json.loads(m.group(1))
                 if data.get("@type") != "Article":
                     bad.append((page.parent.name, f"type={data.get('@type')}"))
+                elif not (page.parent / "ogp.png").is_file() or data.get("image") != (
+                    f"{build.SITE_URL}/species/{page.parent.name}/ogp.png"
+                ):
+                    bad.append((page.parent.name, f"image={data.get('image')}"))
             except json.JSONDecodeError as e:
                 bad.append((page.parent.name, str(e)))
         assert not bad, f"JSON-LD issues: {bad[:5]}"
