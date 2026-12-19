@@ -10,6 +10,7 @@
 
 import { strict as assert } from "node:assert";
 import { describe, it } from "node:test";
+import { readFileSync } from "node:fs";
 
 // ── kataToHira ─────────────────────────────────────────
 // Extracted from templates/index.html
@@ -227,60 +228,82 @@ describe("detectLang", () => {
   });
 });
 
-// ── withLang helper (species page) ─────────────────────
-// Mirrors templates/species.html withLang(). Ensures the lang query parameter
-// is appended/omitted so detail-page links carry over the user's selected
-// language without rewriting the canonical Japanese URL.
+// ── Links between the top page and the species pages ───
+// The real browserLang(), withLang() (species.html) and speciesHref()
+// (index.html) are read from the templates and run with a stubbed
+// navigator. A link carries ?lang= only when the chosen language differs from
+// the one the next page would pick from the browser without it.
 
-function withLang(path, code) {
-  if (!code || code === "ja") return path;
-  const sep = path.includes("?") ? "&" : "?";
-  return `${path}${sep}lang=${encodeURIComponent(code)}`;
+function templateFunction(file, name) {
+  const html = readFileSync(new URL(`../templates/${file}`, import.meta.url), "utf8");
+  const start = html.indexOf(`function ${name}(`);
+  assert.notEqual(start, -1, `${name} not found in ${file}`);
+  let depth = 0;
+  for (let i = html.indexOf("{", start); i < html.length; i++) {
+    if (html[i] === "{") depth++;
+    if (html[i] === "}" && --depth === 0) return html.slice(start, i + 1);
+  }
+  throw new Error(`${name} in ${file} is not closed`);
 }
 
-describe("withLang", () => {
-  it("returns path untouched for Japanese (canonical form)", () => {
-    assert.equal(withLang("/", "ja"), "/");
-    assert.equal(withLang("/?id=B001", "ja"), "/?id=B001");
-    assert.equal(withLang("/species/B001/", "ja"), "/species/B001/");
+function speciesPageWithLang(navigatorLang) {
+  const src = templateFunction("species.html", "browserLang") + templateFunction("species.html", "withLang");
+  return new Function("navigator", `${src}; return withLang;`)({ language: navigatorLang });
+}
+
+function topPageSpeciesHref(navigatorLang, displayLang) {
+  const src = templateFunction("index.html", "browserLang") + templateFunction("index.html", "speciesHref");
+  return new Function("navigator", "displayLang", `${src}; return speciesHref;`)({ language: navigatorLang }, displayLang);
+}
+
+describe("withLang (species page)", () => {
+  it("leaves the link parameter-free when the chosen language is the browser's", () => {
+    assert.equal(speciesPageWithLang("ja-JP")("/", "ja"), "/");
+    assert.equal(speciesPageWithLang("ja-JP")("/?id=B001", "ja"), "/?id=B001");
+    assert.equal(speciesPageWithLang("en-US")("/species/B001/", "en"), "/species/B001/");
+    assert.equal(speciesPageWithLang("ko-KR")("/species/B001/", "ko"), "/species/B001/");
+    // a French browser falls back to English, so English needs no parameter
+    assert.equal(speciesPageWithLang("fr")("/species/B001/", "en"), "/species/B001/");
   });
 
-  it("appends ?lang=<code> when path has no query", () => {
-    assert.equal(withLang("/", "en"), "/?lang=en");
-    assert.equal(withLang("/species/B001/", "ko"), "/species/B001/?lang=ko");
-    assert.equal(withLang("/species/B001/", "zh"), "/species/B001/?lang=zh");
+  it("adds ?lang= when the chosen language differs from the browser's", () => {
+    assert.equal(speciesPageWithLang("en-US")("/", "ja"), "/?lang=ja");
+    assert.equal(speciesPageWithLang("en-US")("/species/B001/", "ja"), "/species/B001/?lang=ja");
+    assert.equal(speciesPageWithLang("ja-JP")("/species/B001/", "en"), "/species/B001/?lang=en");
+    assert.equal(speciesPageWithLang("ja-JP")("/species/B001/", "zh"), "/species/B001/?lang=zh");
   });
 
-  it("appends &lang=<code> when path already has a query", () => {
-    assert.equal(withLang("/?id=B001", "en"), "/?id=B001&lang=en");
-    assert.equal(withLang("/?id=B001&foo=bar", "ko"), "/?id=B001&foo=bar&lang=ko");
+  it("appends &lang= when the path already has a query", () => {
+    assert.equal(speciesPageWithLang("en-US")("/?id=B001", "ja"), "/?id=B001&lang=ja");
+    assert.equal(speciesPageWithLang("ja-JP")("/?id=B001&foo=bar", "ko"), "/?id=B001&foo=bar&lang=ko");
   });
 
-  it("falls back to canonical form when code is missing", () => {
-    assert.equal(withLang("/species/B001/", ""), "/species/B001/");
-    assert.equal(withLang("/species/B001/", null), "/species/B001/");
-    assert.equal(withLang("/species/B001/", undefined), "/species/B001/");
+  it("leaves the path untouched when the code is missing", () => {
+    assert.equal(speciesPageWithLang("en-US")("/species/B001/", ""), "/species/B001/");
+    assert.equal(speciesPageWithLang("en-US")("/species/B001/", null), "/species/B001/");
+    assert.equal(speciesPageWithLang("en-US")("/species/B001/", undefined), "/species/B001/");
   });
 });
 
-// ── Detail-page link construction (index → species) ────
-// The detail link inside the modal should carry the chosen display language
-// across to the species page so visitors keep their context.
-
-describe("detail link href construction", () => {
-  function detailHref(id, code) {
-    const suffix = code === "ja" ? "" : `?lang=${encodeURIComponent(code)}`;
-    return `/species/${id}/${suffix}`;
-  }
-
-  it("omits ?lang= for Japanese", () => {
-    assert.equal(detailHref("B001", "ja"), "/species/B001/");
+describe("speciesHref (top page cards and modal link)", () => {
+  it("is parameter-free when the display language is the browser's", () => {
+    assert.equal(topPageSpeciesHref("ja-JP", "ja")({ id: "B001" }), "/species/B001/");
+    assert.equal(topPageSpeciesHref("en-US", "en")({ id: "B001" }), "/species/B001/");
   });
 
-  it("appends ?lang= for non-Japanese display languages", () => {
-    assert.equal(detailHref("B001", "en"), "/species/B001/?lang=en");
-    assert.equal(detailHref("B001", "ko"), "/species/B001/?lang=ko");
-    assert.equal(detailHref("B001", "zh"), "/species/B001/?lang=zh");
+  it("carries the display language when it differs from the browser's", () => {
+    assert.equal(topPageSpeciesHref("en-US", "ja")({ id: "B001" }), "/species/B001/?lang=ja");
+    assert.equal(topPageSpeciesHref("ja-JP", "en")({ id: "B001" }), "/species/B001/?lang=en");
+    assert.equal(topPageSpeciesHref("ja-JP", "ko")({ id: "B001" }), "/species/B001/?lang=ko");
+  });
+
+  it("uses the same browser language rule as the species page", () => {
+    for (const nav of ["ja-JP", "en-US", "ko", "zh-TW", "fr", ""]) {
+      for (const code of ["ja", "en", "ko", "zh"]) {
+        const fromTop = topPageSpeciesHref(nav, code)({ id: "B001" });
+        assert.equal(fromTop, speciesPageWithLang(nav)("/species/B001/", code), `${nav} ${code}`);
+      }
+    }
   });
 });
 

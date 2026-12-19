@@ -522,19 +522,24 @@ const I18N = {
   },
 };
 
-// URL ?lang= takes precedence; otherwise sniff navigator.language. Anything
-// outside the four supported languages falls back to English (the
-// best-effort lingua franca for non-CJK visitors).
-function detectLang() {
-  try {
-    const urlLang = new URL(location).searchParams.get("lang");
-    if (urlLang && I18N.hasOwnProperty(urlLang)) return urlLang;
-  } catch (e) { /* file:// or malformed location */ }
+// The language a page opened without ?lang= shows: navigator.language,
+// with anything outside the four supported languages falling back to
+// English (the best-effort lingua franca for non-CJK visitors).
+function browserLang() {
   const lang = (navigator.language || "").toLowerCase();
   if (lang.startsWith("ja")) return "ja";
   if (lang.startsWith("ko")) return "ko";
   if (lang.startsWith("zh")) return "zh";
   return "en";
+}
+
+// URL ?lang= takes precedence; otherwise the browser's language.
+function detectLang() {
+  try {
+    const urlLang = new URL(location).searchParams.get("lang");
+    if (urlLang && I18N.hasOwnProperty(urlLang)) return urlLang;
+  } catch (e) { /* file:// or malformed location */ }
+  return browserLang();
 }
 
 let currentLang = detectLang();
@@ -544,9 +549,11 @@ function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
-// Append ?lang=xx unless ja (which is the canonical / parameter-free form).
+// Append ?lang=xx only when xx differs from the language the next page would
+// pick from the browser without it, so the link keeps the chosen language and
+// is otherwise the parameter-free canonical form.
 function withLang(path, code) {
-  if (!code || code === "ja") return path;
+  if (!code || code === browserLang()) return path;
   const sep = path.includes("?") ? "&" : "?";
   return `${path}${sep}lang=${encodeURIComponent(code)}`;
 }
@@ -704,10 +711,12 @@ function applyLang(code) {
     btn.setAttribute('aria-pressed', String(isActive));
   });
 
-  // Reflect chosen language in URL (preserves it across share / refresh)
+  // Reflect chosen language in URL (preserves it across share / refresh),
+  // by the same rule as withLang(): ?lang= only when it differs from the
+  // language the page would pick from the browser without it.
   try {
     const url = new URL(location);
-    if (code === "ja") url.searchParams.delete("lang");
+    if (code === browserLang()) url.searchParams.delete("lang");
     else url.searchParams.set("lang", code);
     history.replaceState(history.state || {}, "", url);
   } catch (e) { /* ignore */ }
