@@ -176,7 +176,7 @@ In English: ID, Japanese name, phylum, class, order, family, has a voice, onomat
 - Automatic browser language detection: the initial display language is chosen automatically from ja/en/ko/zh with `navigator.language` (the URL `?lang=` parameter takes precedence). **The fallback for unsupported locales is English** (so that non-CJK visitors such as French or German speakers do not see kanji they cannot read). index.html and species.html use the same detection logic
 - Multilingual detail pages: `/species/{ID}/` also supports 4 languages. The DOM is rewritten by combining `SPECIES_DATA` (embedded by build.py: ja+en of name/class/order/family/voiceMethod/regions, onomatopoeia in 4 languages, etc.) with the `I18N` dictionary (labels + IUCN conservation status translations). The initial HTML stays in Japanese (for SEO / no-JS visitors), and JS overwrites it in the selected language
 - Language tab position (unified on both pages): in the header on index.html (right side of `.header-inner`), and to the right of the `←` link in the top bar on species.html. Both use the same semi-transparent bordered style on the green gradient band, and `min-height: 44px` unifies the tap targets
-- The display language carries over between index and species: `?lang=<xx>` is added to the links "View detail page" in the modal, "← Animal Sound Encyclopedia", "← Back to encyclopedia" and those inside "Related species" (not added for ja, to keep the canonical URL)
+- The display language carries over between index and species: `?lang=<xx>` is added to the card links, the link "View detail page" in the modal, "← Animal Sound Encyclopedia", "← Back to encyclopedia" and those inside "Related species" (not added for ja, to keep the canonical URL)
 - Data: converted from Excel to JSON at build time, fetched on page load and searched in memory
 - Responsive (including mobile)
 - OGP / Twitter Card support (top page + per-species pages, a font per CJK language)
@@ -200,7 +200,7 @@ In English: ID, Japanese name, phylum, class, order, family, has a voice, onomat
 | Share buttons | None | None | Yes (X/Facebook/LINE/copy URL) |
 | Conservation status | — | Code only | Code + label in the display language |
 | Related species | None | None | Yes |
-| Detail link | Yes (inside the modal) | Yes ("View detail page →") | — (this page) |
+| Detail link | The card is a link to the species page. A plain click opens the modal instead; a modified click (new tab, new window) opens the page | Yes ("View detail page →") | — (this page) |
 
 Each layer has its own purpose: the card is for scanning the list, the modal is a light preview, and the species page is the detail page for search engines. A new content element goes on the species page unless there is a reason to put it on another layer.
 
@@ -258,7 +258,7 @@ The detail page is self-contained and switches between 4 languages. When `applyL
   - Top page: `@type: WebSite` (name / alternateName / url / description / `inLanguage: [ja, en, ko, zh]` / `potentialAction: SearchAction`)
   - The SearchAction `urlTemplate` is `https://koe-zukan.semnil.com/?q={search_term_string}`; the index.html JS takes `?q=`, puts it in the search box and runs `onSearch()`. A change to the SearchAction or to the name of the query parameter changes the JSON-LD and the `?q=` handling together
   - Species page: `@type: Article` (headline / description / url / publisher). Strings are escaped with `_json_for_script()` (`<`/`>`/`&` to `\u003c` etc.)
-- Sitemap: `dist/sitemap.xml` has only the top page URL. Species pages can be discovered through internal links (modal → species page + related species) but are not in the sitemap
+- Sitemap: `dist/sitemap.xml` has only the top page URL. Species pages can be discovered through internal links (card → species page, modal → species page, related species) but are not in the sitemap. The card links are what a crawler follows: the modal link appears only after a click
   - A change to `generate_sitemap()` keeps the sitemap to the top page
 - meta description / OGP / Twitter Card are set on both pages. og:locale is `ja_JP` in the initial HTML, and JS rewrites it to `ja_JP` / `en_US` / `ko_KR` / `zh_CN` for the selected language
 

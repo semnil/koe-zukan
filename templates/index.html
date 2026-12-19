@@ -258,6 +258,9 @@ header {
 /* Animal card */
 .card {
   appearance: none;
+  display: block;
+  text-decoration: none;
+  line-height: normal;
   text-align: left;
   font-family: inherit;
   font-size: inherit;
@@ -810,9 +813,14 @@ async function init() {
     searchInput.focus();
   });
   // Event delegation for card clicks (replaces inline onclick for CSP friendliness).
+  // A card is a link to its species page, so that crawlers find the species pages.
+  // A plain click opens the preview modal instead; a modified click opens the page.
   document.getElementById("results").addEventListener("click", e => {
     const card = e.target.closest(".card");
-    if (card && card.dataset.id) openModal(card.dataset.id);
+    if (!card || !card.dataset.id) return;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openModal(card.dataset.id);
   });
   document.getElementById("modalOverlay").addEventListener("click", e => {
     if (e.target === e.currentTarget) closeModal();
@@ -974,7 +982,7 @@ function renderResults(results) {
     }
 
     const vm = getVoiceMethod(a.voiceMethod);
-    return `<button type="button" class="card" data-id="${esc(a.id)}">
+    return `<a class="card" href="${esc(speciesHref(a))}" data-id="${esc(a.id)}">
       <div class="card-header">
         <div class="card-name">${esc(getDisplayName(a))}</div>
         <span class="class-tag ${ci.css}">${iconSvg(ci.icon)} ${esc(getClassLabel(ci, a))}</span>
@@ -985,8 +993,12 @@ function renderResults(results) {
         ${a.conservation ? `<span class="meta-item">${esc(a.conservation)}</span>` : ""}
         ${a.regions.length > 0 ? `<span class="meta-item">${esc(a.regions.slice(0,2).map(getRegionName).join("・"))}${a.regions.length > 2 ? " +" + (a.regions.length-2) : ""}</span>` : ""}
       </div>
-    </button>`;
+    </a>`;
   }).join("");
+}
+
+function speciesHref(a) {
+  return `/species/${a.id}/${displayLang === "ja" ? "" : "?lang=" + encodeURIComponent(displayLang)}`;
 }
 
 let _modalOpener = null;
@@ -1046,7 +1058,7 @@ function openModal(id, pushState = true) {
     </div>`;
     })()}
 
-    <a href="/species/${esc(a.id)}/${displayLang === "ja" ? "" : "?lang=" + encodeURIComponent(displayLang)}" class="species-detail-link">${esc(DETAIL_LINK_LABEL[displayLang] || DETAIL_LINK_LABEL.ja)}</a>
+    <a href="${esc(speciesHref(a))}" class="species-detail-link">${esc(DETAIL_LINK_LABEL[displayLang] || DETAIL_LINK_LABEL.ja)}</a>
     <p class="modal-hint">${esc(MODAL_HINT[displayLang] || MODAL_HINT.ja)}</p>
   `;
   document.getElementById("modalCloseBtn").addEventListener("click", () => closeModal());
