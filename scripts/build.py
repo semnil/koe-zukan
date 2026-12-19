@@ -1027,7 +1027,9 @@ self.addEventListener("activate", e => {{
 
 self.addEventListener("fetch", e => {{
   e.respondWith(
-    caches.match(e.request).then(r => r || fetch(e.request).then(resp => {{
+    // cache: "no-cache" revalidates with the server, so a miss after a deploy
+    // does not store a page the HTTP cache still holds from before it.
+    caches.match(e.request).then(r => r || fetch(e.request, {{ cache: "no-cache" }}).then(resp => {{
       if (resp.ok && e.request.method === "GET") {{
         const clone = resp.clone();
         caches.open(CACHE_NAME).then(c => c.put(e.request, clone));

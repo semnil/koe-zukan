@@ -1425,6 +1425,15 @@ class TestServiceWorkerContracts:
         assert "caches.delete" in sw
         assert "k !== CACHE_NAME" in sw
 
+    def test_sw_requests_skip_the_http_cache(self, tmp_path):
+        # GitHub Pages serves max-age=600. Precaching and the network fallback
+        # must not store a page the HTTP cache still holds from before a deploy.
+        out = tmp_path / "sw.js"
+        build.generate_sw(out)
+        sw = out.read_text(encoding="utf-8")
+        assert 'new Request(u, { cache: "reload" })' in sw
+        assert 'fetch(e.request, { cache: "no-cache" })' in sw
+
     def test_sw_fetch_falls_back_to_root_on_navigation(self, tmp_path):
         # Offline navigation to an uncached species page falls back to /.
         out = tmp_path / "sw.js"
