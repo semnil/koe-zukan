@@ -228,7 +228,7 @@ class TestGenerateServiceWorker:
         out = tmp_path / "sw.js"
         build.generate_sw(out)
         js = out.read_text(encoding="utf-8")
-        for url in ["/", "/animals.json", "/regions.json", "/favicon.svg", "/manifest.json"]:
+        for url in ["/", "/animals.json", "/regions.json", "/favicon.svg", "/manifest.json", "/fuse.min.js"]:
             assert url in js
 
     def test_sw_event_handlers(self, tmp_path):

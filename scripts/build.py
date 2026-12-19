@@ -1003,6 +1003,8 @@ def generate_sw(output_path):
         "/regions.json",
         "/favicon.svg",
         "/manifest.json",
+        # the search on / needs it; without it / works offline only as a blank list
+        "/fuse.min.js",
     ]
     sw = f"""const CACHE_NAME = "koe-zukan-{version}";
 const URLS = {json.dumps(urls_to_cache)};
