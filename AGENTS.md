@@ -289,7 +289,7 @@ The detail page is self-contained and switches between 4 languages. When `applyL
 ### PWA / Service Worker
 
 - `manifest.json`: `lang: "ja"`, `scope: "/"`, `start_url: "/"`, `display: "standalone"`, `theme_color: "#047857"`, `favicon.svg` + 192/512 PNG in icons (`purpose: "any maskable"`)
-- `sw.js`: the version name `koe-zukan-v{YYYY-MM-DD}-{species_count}` clears the cache on install. fetch is cache-first; on a miss it falls back to the network and lazily caches only `resp.ok && GET`
+- `sw.js`: the version name `koe-zukan-v{digest}` (the first 12 hex digits of a SHA-256 over the path and bytes of every other file in `dist/`, so `sw.js` is generated last) changes whenever any file of the site changes; the browser then installs the new worker, and its activate step deletes the old caches (the new page shows from the next load; install fetches the precached URLs with `cache: "reload"`, past the HTTP cache). fetch is cache-first; on a miss it falls back to the network and lazily caches only `resp.ok && GET`
 - When a navigate request misses while offline, it falls back to `caches.match("/")` (SPA-like behavior)
 - PNG icons are not precached but cached lazily on fetch (Chrome fetches them automatically when it reads the manifest)
 

@@ -219,25 +219,63 @@ class TestGenerateManifest:
 class TestGenerateServiceWorker:
     def test_sw_contains_cache_name(self, tmp_path):
         out = tmp_path / "sw.js"
-        build.generate_sw([{"id": "B001"}], out)
+        build.generate_sw(out)
         js = out.read_text(encoding="utf-8")
         assert "CACHE_NAME" in js
         assert "koe-zukan-v" in js
 
     def test_sw_contains_required_urls(self, tmp_path):
         out = tmp_path / "sw.js"
-        build.generate_sw([], out)
+        build.generate_sw(out)
         js = out.read_text(encoding="utf-8")
         for url in ["/", "/animals.json", "/regions.json", "/favicon.svg", "/manifest.json"]:
             assert url in js
 
     def test_sw_event_handlers(self, tmp_path):
         out = tmp_path / "sw.js"
-        build.generate_sw([], out)
+        build.generate_sw(out)
         js = out.read_text(encoding="utf-8")
         assert '"install"' in js
         assert '"activate"' in js
         assert '"fetch"' in js
+
+
+    @staticmethod
+    def _cache_name(js):
+        m = re.search(r'const CACHE_NAME = "(koe-zukan-v[0-9a-f]{12})";', js)
+        assert m, js[:200]
+        return m.group(1)
+
+    def _site(self, tmp_path):
+        site = tmp_path / "site"
+        (site / "species" / "B001").mkdir(parents=True)
+        (site / "index.html").write_text("<p>top</p>", encoding="utf-8")
+        (site / "species" / "B001" / "index.html").write_text("<p>B001</p>", encoding="utf-8")
+        return site
+
+    def test_sw_cache_name_is_stable_for_the_same_site(self, tmp_path):
+        site = self._site(tmp_path)
+        build.generate_sw(site / "sw.js")
+        first = self._cache_name((site / "sw.js").read_text(encoding="utf-8"))
+        # a second build over the same files, with the old sw.js still there
+        build.generate_sw(site / "sw.js")
+        assert self._cache_name((site / "sw.js").read_text(encoding="utf-8")) == first
+
+    @pytest.mark.parametrize("change", ["top page", "species page", "new file", "renamed file"])
+    def test_sw_cache_name_changes_when_any_site_file_changes(self, tmp_path, change):
+        site = self._site(tmp_path)
+        build.generate_sw(site / "sw.js")
+        before = self._cache_name((site / "sw.js").read_text(encoding="utf-8"))
+        if change == "top page":
+            (site / "index.html").write_text("<p>top, changed</p>", encoding="utf-8")
+        elif change == "species page":
+            (site / "species" / "B001" / "index.html").write_text("<p>B001, changed</p>", encoding="utf-8")
+        elif change == "new file":
+            (site / "fuse.min.js").write_text("x", encoding="utf-8")
+        else:
+            (site / "species" / "B001" / "index.html").rename(site / "species" / "B001" / "page.html")
+        build.generate_sw(site / "sw.js")
+        assert self._cache_name((site / "sw.js").read_text(encoding="utf-8")) != before
 
 
 # ── generate_species_pages ──────────────────────────────
@@ -919,13 +957,12 @@ class TestBuildIntegration:
         invalid = [a["id"] for a in animals if a.get("imageRef") and not a["imageRef"].startswith("https://")]
         assert not invalid, f"imageRef not https: {invalid[:3]}"
 
-    def test_sw_cache_version_changes_with_species_count(self, dist):
-        # Version is a function of date + species count; two consecutive runs on the
-        # same day produce identical cache names, giving deterministic offline behavior.
+    def test_sw_cache_version_covers_every_other_file(self, dist):
+        # sw.js is written last, and its cache version is the digest of every
+        # other file in dist/, so any change to the site changes sw.js and
+        # makes returning visitors' browsers drop the old cache.
         sw = (dist / "sw.js").read_text(encoding="utf-8")
-        with open(dist / "animals.json", encoding="utf-8") as f:
-            animals = json.load(f)
-        assert f"-{len(animals)}" in sw
+        assert f'const CACHE_NAME = "koe-zukan-v{build.site_digest(dist, dist / "sw.js")}";' in sw
 
     def test_built_sw_is_syntactically_valid(self, dist):
         # Real dist/sw.js must parse. A syntax error silently breaks PWA
@@ -1375,14 +1412,14 @@ class TestServiceWorkerContracts:
         # URLS list must only contain same-origin paths. A cross-origin CDN
         # script would be served opaque and could not be precached deterministically.
         out = tmp_path / "sw.js"
-        build.generate_sw([], out)
+        build.generate_sw(out)
         sw = out.read_text(encoding="utf-8")
         assert "cdnjs" not in sw
         assert "http://" not in sw
 
     def test_sw_activate_clears_old_caches(self, tmp_path):
         out = tmp_path / "sw.js"
-        build.generate_sw([{"id": "B001"}], out)
+        build.generate_sw(out)
         sw = out.read_text(encoding="utf-8")
         # Old caches (keys !== CACHE_NAME) are deleted on activate.
         assert "caches.delete" in sw
@@ -1391,7 +1428,7 @@ class TestServiceWorkerContracts:
     def test_sw_fetch_falls_back_to_root_on_navigation(self, tmp_path):
         # Offline navigation to an uncached species page falls back to /.
         out = tmp_path / "sw.js"
-        build.generate_sw([], out)
+        build.generate_sw(out)
         sw = out.read_text(encoding="utf-8")
         assert 'request.mode === "navigate"' in sw
         assert 'caches.match("/")' in sw
@@ -1403,7 +1440,7 @@ class TestServiceWorkerContracts:
         if not shutil.which("node"):
             pytest.skip("node not available")
         out = tmp_path / "sw.js"
-        build.generate_sw([{"id": "B001"}], out)
+        build.generate_sw(out)
         result = subprocess.run(
             ["node", "--check", str(out)],
             capture_output=True, text=True,
@@ -1416,7 +1453,7 @@ class TestServiceWorkerContracts:
         # Faster paren/brace balance check that runs without node. Redundant
         # with test_sw_parses_as_valid_javascript but useful when CI lacks node.
         out = tmp_path / "sw.js"
-        build.generate_sw([{"id": "B001"}], out)
+        build.generate_sw(out)
         sw = out.read_text(encoding="utf-8")
         # String-literal parens must be ignored. Strip string contents first.
         import re
@@ -1593,7 +1630,7 @@ class TestServiceWorkerManifestCoherence:
     def test_manifest_png_icons_lazy_cached_only(self, tmp_path):
         # If build.py is changed to precache PNG icons, update this contract.
         build.generate_manifest(tmp_path / "manifest.json", icon_sizes=(192, 512))
-        build.generate_sw([], tmp_path / "sw.js")
+        build.generate_sw(tmp_path / "sw.js")
         sw = (tmp_path / "sw.js").read_text(encoding="utf-8")
         manifest = json.loads(
             (tmp_path / "manifest.json").read_text(encoding="utf-8")
