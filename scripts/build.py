@@ -9,6 +9,7 @@ Usage:
     python3 scripts/build.py
 """
 
+import hashlib
 import html as html_mod
 import json
 import os
@@ -977,22 +978,43 @@ def generate_manifest(output_path, icon_sizes=None):
     print(f"  {output_path.name}: {os.path.getsize(output_path):,} bytes")
 
 
-def generate_sw(animals, output_path):
-    """Generate service worker for offline caching."""
-    # Cache version based on build date + species count for busting
-    version = f"v{date.today().isoformat()}-{len(animals)}"
+def site_digest(site_dir, exclude):
+    """Hash every file under site_dir except exclude: relative path and bytes."""
+    h = hashlib.sha256()
+    for path in sorted(p for p in Path(site_dir).rglob("*") if p.is_file()):
+        if path == Path(exclude):
+            continue
+        h.update(path.relative_to(site_dir).as_posix().encode("utf-8") + b"\0")
+        h.update(path.read_bytes() + b"\0")
+    return h.hexdigest()[:12]
+
+
+def generate_sw(output_path):
+    """Generate service worker for offline caching.
+
+    Write it after every other file of the site: the cache version is a digest
+    of them, so a deploy that changes any of them changes sw.js, the browser
+    installs the new worker, and its activate step drops the old cache.
+    """
+    version = f"v{site_digest(Path(output_path).parent, output_path)}"
     urls_to_cache = [
         "/",
         "/animals.json",
         "/regions.json",
         "/favicon.svg",
         "/manifest.json",
+        # the search on / needs it; without it / works offline only as a blank list
+        "/fuse.min.js",
     ]
     sw = f"""const CACHE_NAME = "koe-zukan-{version}";
 const URLS = {json.dumps(urls_to_cache)};
 
 self.addEventListener("install", e => {{
-  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(URLS)));
+  // cache: "reload" skips the HTTP cache, so a new version does not store
+  // the pages the browser still holds from before the deploy.
+  e.waitUntil(caches.open(CACHE_NAME).then(c =>
+    c.addAll(URLS.map(u => new Request(u, {{ cache: "reload" }})))
+  ));
   self.skipWaiting();
 }});
 
@@ -1007,7 +1029,9 @@ self.addEventListener("activate", e => {{
 
 self.addEventListener("fetch", e => {{
   e.respondWith(
-    caches.match(e.request).then(r => r || fetch(e.request).then(resp => {{
+    // cache: "no-cache" revalidates with the server, so a miss after a deploy
+    // does not store a page the HTTP cache still holds from before it.
+    caches.match(e.request).then(r => r || fetch(e.request, {{ cache: "no-cache" }}).then(resp => {{
       if (resp.ok && e.request.method === "GET") {{
         const clone = resp.clone();
         caches.open(CACHE_NAME).then(c => c.put(e.request, clone));
@@ -1090,7 +1114,6 @@ def main():
     print("Generating PWA files...")
     icon_sizes = generate_pwa_icons(DIST_DIR)
     generate_manifest(DIST_DIR / "manifest.json", icon_sizes)
-    generate_sw(animals, DIST_DIR / "sw.js")
 
     # Copy assets
     if ASSETS_DIR.exists():
@@ -1100,6 +1123,9 @@ def main():
                 dst = DIST_DIR / src.name
                 shutil.copy2(src, dst)
                 print(f"  {src.name}: {os.path.getsize(dst):,} bytes")
+
+    # Last, so that its cache version covers every other file of the site
+    generate_sw(DIST_DIR / "sw.js")
 
     print()
     print(f"Build complete! {stats['total_species']} species → {DIST_DIR}/")
