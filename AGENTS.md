@@ -257,7 +257,7 @@ The detail page is self-contained and switches between 4 languages. When `applyL
 - Structured data (JSON-LD):
   - Top page: `@type: WebSite` (name / alternateName / url / description / `inLanguage: [ja, en, ko, zh]` / `potentialAction: SearchAction`)
   - The SearchAction `urlTemplate` is `https://koe-zukan.semnil.com/?q={search_term_string}`; the index.html JS takes `?q=`, puts it in the search box and runs `onSearch()`. A change to the SearchAction or to the name of the query parameter changes the JSON-LD and the `?q=` handling together
-  - Species page: `@type: Article` (headline / description / url / publisher). Strings are escaped with `_json_for_script()` (`<`/`>`/`&` to `\u003c` etc.)
+  - Species page: `@type: Article` (headline / description / url / image / author / publisher). `image` is the page's `ogp.png`, and `author` and `publisher` are the site. Strings are escaped with `_json_for_script()` (`<`/`>`/`&` to `\u003c` etc.)
 - Sitemap: `dist/sitemap.xml` has only the top page URL. Species pages can be discovered through internal links (card → species page, modal → species page, related species) but are not in the sitemap. The card links are what a crawler follows: the modal link appears only after a click
   - A change to `generate_sitemap()` keeps the sitemap to the top page
 - meta description / OGP / Twitter Card are set on both pages. og:locale is `ja_JP` in the initial HTML, and JS rewrites it to `ja_JP` / `en_US` / `ko_KR` / `zh_CN` for the selected language
