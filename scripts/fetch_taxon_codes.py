@@ -46,13 +46,11 @@ MANUAL_CODES = {
     "Gallus gallus domesticus": "redjun1",  # Red Junglefowl (Domestic type)
     "Bufo japonicus": "",             # no ML entry
     "Mecopoda nipponensis": "",
-    "Conocephalus melas": "",
     "Platypleura kaempferi": "",
     "Terpnosia vacua": "",
     "Lyristes japonicus": "",
     "Cybister japonicus": "",
     "Cynops orientalis": "",
-    "Tylototriton asperatus": "",
 }
 
 
