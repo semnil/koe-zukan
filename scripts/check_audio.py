@@ -4,7 +4,8 @@ check_audio.py — checks whether the Macaulay Library has audio and generates t
 
 Calls the ML API for each taxonCode and writes the taxonCodes with 0 audio
 recordings to data/no-audio.json. build.py reads this file and skips
-generating audioRef for them.
+generating audioRef for them. A taxonCode whose request fails keeps its place in,
+or its absence from, the earlier list.
 
 Usage:
     python3 scripts/check_audio.py
@@ -43,7 +44,16 @@ def check_audio(taxon_code):
         return -1
 
 
+def load_previous():
+    """Load the taxonCodes of the earlier list."""
+    if OUTPUT_FILE.exists():
+        with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
+            return set(json.load(f))
+    return set()
+
+
 def main():
+    previous = load_previous()
     wb = openpyxl.load_workbook(DATA_FILE, data_only=True)
     ws = wb["メインデータ"]
 
@@ -70,6 +80,9 @@ def main():
             print(f"  {aid} {code}: NO AUDIO")
         elif count < 0:
             errors += 1
+            if code in previous:
+                no_audio.append(code)
+                print(f"  {aid} {code}: kept as NO AUDIO")
         else:
             has_audio += 1
         time.sleep(DELAY)

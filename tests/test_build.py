@@ -22,6 +22,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import build
+import check_audio
 import fetch_wikipedia_titles as wiki
 
 
@@ -694,6 +695,39 @@ class TestNoAudioJson:
             items = json.load(f)
         for it in items:
             assert isinstance(it, str) and it, f"Invalid taxonCode entry: {it!r}"
+
+
+class TestCheckAudio:
+    """check_audio.py: a failed request is not an answer."""
+
+    COUNTS = {"canlup1": 0, "felcat1": 3, "equcab1": -1, "bostau1": -1}
+
+    def _run(self, tmp_path, counts, previous):
+        wb = openpyxl.Workbook()
+        ws = wb.active
+        ws.title = "メインデータ"
+        ws.append(["ID"])
+        for i, code in enumerate(counts, start=1):
+            ws.append([f"M{i:03}"] + [None] * 13 + [code])
+        wb.save(tmp_path / "data.xlsx")
+        output = tmp_path / "no-audio.json"
+        if previous is not None:
+            output.write_text(json.dumps(previous), encoding="utf-8")
+        with patch.object(check_audio, "DATA_FILE", tmp_path / "data.xlsx"), \
+             patch.object(check_audio, "OUTPUT_FILE", output), \
+             patch.object(check_audio, "DELAY", 0), \
+             patch.object(check_audio, "check_audio", counts.get):
+            check_audio.main()
+        return json.loads(output.read_text(encoding="utf-8"))
+
+    def test_a_failed_request_keeps_the_earlier_answer(self, tmp_path):
+        assert self._run(tmp_path, self.COUNTS, ["equcab1", "felcat1"]) == ["canlup1", "equcab1"]
+
+    def test_the_list_stays_when_every_request_fails(self, tmp_path):
+        assert self._run(tmp_path, dict.fromkeys(self.COUNTS, -1), ["canlup1", "equcab1"]) == ["canlup1", "equcab1"]
+
+    def test_first_run_without_a_list(self, tmp_path):
+        assert self._run(tmp_path, self.COUNTS, None) == ["canlup1"]
 
 
 # ── Wikipedia links ─────────────────────────────────────

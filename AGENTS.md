@@ -219,7 +219,7 @@ Each layer has its own purpose: the card is for scanning the list, the modal is 
 ## Managing audio references
 
 1. `scripts/fetch_taxon_codes.py` — fetches taxonCode from the ML taxonomy API and writes it to column O of the Excel file
-2. `scripts/check_audio.py` — checks with the ML API whether each taxonCode has audio and writes `data/no-audio.json`
+2. `scripts/check_audio.py` — checks with the ML API whether each taxonCode has audio and writes `data/no-audio.json`. A taxonCode whose request fails keeps the earlier answer
 3. `scripts/build.py` — reads no-audio.json and leaves audioRef empty for species without audio
 
 These are scripts run by hand (not run in CI). Their results are committed as JSON.
