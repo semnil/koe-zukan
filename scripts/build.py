@@ -652,41 +652,22 @@ def _build_related_payload(related):
 
 
 def _build_related_species(current, animals, count=4):
-    """Return up to count related animals (self excluded), ID-sorted.
+    """Return up to count animals, the closest to current (self excluded), ID-sorted.
 
-    Fallback chain: same family → same order → same class → same phylum.
+    The same family comes first, then the same order, class and phylum. Where a level
+    has more animals than places left, the smaller IDs take them.
     """
-    aid = current["id"]
-    family = current.get("family", "")
-    order = current.get("order", "")
-    class_ = current.get("class", "")
-    phylum = current.get("phylum", "")
+    related = []
+    for level in ("family", "order", "class", "phylum"):
+        name = current.get(level, "")
+        if not name:
+            continue
+        used = {current["id"], *(a["id"] for a in related)}
+        same = [a for a in animals if a["id"] not in used and a.get(level) == name]
+        same.sort(key=lambda a: a["id"])
+        related += same[:count - len(related)]
 
-    candidates = [a for a in animals if a["id"] != aid and a.get("family") == family] if family else []
-
-    if len(candidates) < count and order:
-        used = {a["id"] for a in candidates}
-        candidates += [
-            a for a in animals
-            if a["id"] != aid and a["id"] not in used and a.get("order") == order
-        ]
-
-    if len(candidates) < count and class_:
-        used = {a["id"] for a in candidates}
-        candidates += [
-            a for a in animals
-            if a["id"] != aid and a["id"] not in used and a.get("class") == class_
-        ]
-
-    if len(candidates) < count and phylum:
-        used = {a["id"] for a in candidates}
-        candidates += [
-            a for a in animals
-            if a["id"] != aid and a["id"] not in used and a.get("phylum") == phylum
-        ]
-
-    candidates.sort(key=lambda a: a["id"])
-    return candidates[:count]
+    return sorted(related, key=lambda a: a["id"])
 
 
 def _build_related_html(related, esc):
