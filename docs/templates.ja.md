@@ -69,7 +69,7 @@ JSON の値のエスケープは [AGENTS.md](../AGENTS.md) の「Security」に�
 
 ### species.html の UI の定数
 
-種ページは単独で動き、4 言語を切り替えます。`applyLang(code)` は、ページの文字列・リンク・aria-label・`<html lang>` をその言語に書き換えます。種の名前・綱 / 目 / 科・発声方法・地域は日本語と英語しか無いので、`ko` と `zh` では英語で表示します。
+種ページは単独で動き、4 言語を切り替えます。`applyLang(code)` は、ページの文字列・リンク・aria-label・`<html lang>` をその言語に書き換えます。種の名前・綱 / 目 / 科・発声方法・地域は日本語と英語しか無いので、`ko` と `zh` では英語で表示します。例外は鳴かない種 (データの `鳴き声なし`) の発声方法で、各言語の `noVoice` を表示します。
 
 - `I18N[code]` — 言語ごとに次を持つ:
   - `htmlLang`, `title(name, alt)` — `<html lang>`、`<title>` を作る関数

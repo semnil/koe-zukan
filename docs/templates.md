@@ -69,7 +69,7 @@ Unreplaced placeholders produce a warning at build time (`_apply_placeholders`).
 
 ### UI constants in species.html
 
-The detail page is self-contained and switches between 4 languages. `applyLang(code)` rewrites the text, the links, the aria-labels and `<html lang>` of the page in that language. The species names, the class / order / family, the vocalization method and the regions exist only in Japanese and English, so `ko` and `zh` show them in English.
+The detail page is self-contained and switches between 4 languages. `applyLang(code)` rewrites the text, the links, the aria-labels and `<html lang>` of the page in that language. The species names, the class / order / family, the vocalization method and the regions exist only in Japanese and English, so `ko` and `zh` show them in English. The exception is a species with no voice (`鳴き声なし` in the data), whose vocalization method reads `noVoice` of each language.
 
 - `I18N[code]` — each language holds:
   - `htmlLang`, `title(name, alt)` — `<html lang>`, the `<title>` builder
