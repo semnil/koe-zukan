@@ -504,6 +504,30 @@ class TestBuildRelatedSpecies:
         related = build._build_related_species(animals[0], animals)
         assert len(related) == 4
 
+    def test_same_family_is_kept_when_the_order_has_smaller_ids(self):
+        animals = (
+            [self._a(f"B{i:03d}", "ウグイス科", "スズメ目") for i in range(1, 7)]
+            + [self._a(f"B{i:03d}", "カラス科", "スズメ目") for i in (17, 18, 19)]
+        )
+        related = build._build_related_species(animals[-1], animals[::-1])
+        assert [r["id"] for r in related] == ["B001", "B002", "B017", "B018"]
+
+    def test_same_order_is_kept_when_the_class_has_smaller_ids(self):
+        animals = (
+            [self._a(f"B{i:03d}", "カモ科", "カモ目") for i in range(1, 7)]
+            + [self._a("B020", "カラス科", "スズメ目"), self._a("B021", "ウグイス科", "スズメ目")]
+        )
+        related = build._build_related_species(animals[-1], animals)
+        assert [r["id"] for r in related] == ["B001", "B002", "B003", "B020"]
+
+    def test_same_class_is_kept_when_the_phylum_has_smaller_ids(self):
+        animals = (
+            [self._a(f"A{i:03d}", "ネコ科", "食肉目", class_="哺乳綱") for i in range(1, 7)]
+            + [self._a("B020", "カモ科", "カモ目"), self._a("B021", "ウグイス科", "スズメ目")]
+        )
+        related = build._build_related_species(animals[-1], animals)
+        assert [r["id"] for r in related] == ["A001", "A002", "A003", "B020"]
+
     def test_empty_family_uses_order_only(self):
         animals = [
             self._a("B001", "", "スズメ目"),
