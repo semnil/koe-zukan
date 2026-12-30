@@ -37,6 +37,9 @@ koe-zukan/
 ├── data/
 │   ├── animal-sounds-data.xlsx   # マスターデータ
 │   └── no-audio.json             # Macaulay Library に音声がない taxonCode
+├── docs/
+│   ├── templates.md              # テンプレートのプレースホルダー、UI の定数、検索の項目
+│   └── templates.ja.md
 ├── scripts/
 │   └── build.py                  # Excel → JSON + HTML 生成
 ├── templates/
