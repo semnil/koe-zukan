@@ -225,6 +225,7 @@ These are scripts run by hand (not run in CI). Their results are committed as JS
 
 - The master data is `data/animal-sounds-data.xlsx` only. Do not edit the JSON in `dist/` directly
 - When adding a species, add it consistently to every related sheet (メインデータ, 名称マッピング, オノマトペマッピング, 地域マッピング)
+- For the class, order and family, use the Japanese name that 分類マッピング has for the taxon, and add a row there for a taxon it does not have. A second name for one taxon splits it in the class filter and in the related species
 - Keep IDs sequential within each category (do not fill gaps)
 - After editing, rebuild with `python3 scripts/build.py`
 

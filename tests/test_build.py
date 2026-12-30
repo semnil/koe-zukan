@@ -1387,6 +1387,69 @@ class TestExcelIntegrity:
         missing = [f for f in families if ("科", f) not in tax]
         assert not missing, f"Families without taxonomy mapping (empty familyEN): {missing}"
 
+    def test_a_taxon_has_one_japanese_name(self, wb):
+        # Two names for one taxon (ネコ目 and 食肉目 for Carnivora) split it into two
+        # groups in the class filter and in the related species.
+        names = {}
+        for row in wb["分類マッピング"].iter_rows(min_row=2, values_only=True):
+            if row[0] and row[1] and row[2]:
+                names.setdefault((row[0], row[2]), set()).add(row[1])
+        split = {taxon: sorted(ja) for taxon, ja in names.items() if len(ja) > 1}
+        assert not split, f"Taxa with more than one Japanese name: {split}"
+
+    def test_a_japanese_name_has_one_taxon(self, wb):
+        # A name listed twice takes the English name of its last row.
+        keys = [(row[0], row[1]) for row in wb["分類マッピング"].iter_rows(min_row=2, values_only=True) if row[0]]
+        twice = sorted({k for k in keys if keys.count(k) > 1})
+        assert not twice, f"Names listed more than once in 分類マッピング: {twice}"
+
+    def test_each_taxon_has_one_parent(self, wb):
+        # Columns D, E, F of メインデータ are class, order and family. 有鱗目 is a name
+        # of both the lizards and snakes and the pangolins, so it would show up here.
+        parents = {}
+        for row in wb["メインデータ"].iter_rows(min_row=2, values_only=True):
+            if row[0]:
+                for child, parent in ((3, 2), (4, 3), (5, 4)):
+                    parents.setdefault((child, row[child]), {}).setdefault(row[parent], []).append(row[0])
+        several = {name: groups for (_, name), groups in parents.items() if len(groups) > 1}
+        assert not several, f"Taxa placed under more than one parent: {several}"
+
+    def test_a_species_is_listed_once(self, wb):
+        ids = {}
+        for row in wb["名称マッピング"].iter_rows(min_row=2, values_only=True):
+            if row[0]:
+                ids.setdefault(row[2], []).append(row[0])
+        twice = {name: group for name, group in ids.items() if len(group) > 1}
+        assert not twice, f"Scientific names used by more than one ID: {twice}"
+
+    def test_japanese_names_agree_between_sheets(self, wb):
+        names = {row[0]: row[1] for row in wb["メインデータ"].iter_rows(min_row=2, values_only=True) if row[0]}
+        differ = [
+            (sheet, row[0], row[1], names.get(row[0]))
+            for sheet in ("名称マッピング", "オノマトペマッピング", "地域マッピング")
+            for row in wb[sheet].iter_rows(min_row=2, values_only=True)
+            if row[0] and row[1] and row[1] != names.get(row[0])
+        ]
+        assert not differ, f"Names that differ from メインデータ: {differ[:5]}"
+
+    def test_region_names_agree_with_the_master(self, wb):
+        master = {row[0]: row[1] for row in wb["地域マスター"].iter_rows(min_row=2, values_only=True) if row[0]}
+        differ = [
+            (row[0], row[2], row[3], master.get(row[2]))
+            for row in wb["地域マッピング"].iter_rows(min_row=2, values_only=True)
+            if row[0] and row[3] and row[3] != master.get(row[2])
+        ]
+        assert not differ, f"Region names that differ from 地域マスター: {differ[:5]}"
+
+    def test_habitat_is_written_in_japanese(self, wb):
+        # The species page shows it as it is when the species has no region.
+        codes = [
+            (row[0], row[9])
+            for row in wb["メインデータ"].iter_rows(min_row=2, values_only=True)
+            if row[0] and row[9] and str(row[9]).isascii()
+        ]
+        assert not codes, f"Habitats that are region codes or English: {codes[:5]}"
+
     def test_has_voice_species_have_all_four_languages(self, wb):
         # When hasVoice=あり, we expect onomatopoeia for all 4 languages.
         main_rows = {
