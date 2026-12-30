@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 from urllib.parse import urlparse
@@ -21,6 +22,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import build
+import check_audio
+import fetch_wikipedia_titles as wiki
 
 
 # ── _build_audio_ref ────────────────────────────────────
@@ -692,6 +695,210 @@ class TestNoAudioJson:
             items = json.load(f)
         for it in items:
             assert isinstance(it, str) and it, f"Invalid taxonCode entry: {it!r}"
+
+
+class TestCheckAudio:
+    """check_audio.py: a failed request is not an answer."""
+
+    COUNTS = {"canlup1": 0, "felcat1": 3, "equcab1": -1, "bostau1": -1}
+
+    def _run(self, tmp_path, counts, previous):
+        wb = openpyxl.Workbook()
+        ws = wb.active
+        ws.title = "メインデータ"
+        ws.append(["ID"])
+        for i, code in enumerate(counts, start=1):
+            ws.append([f"M{i:03}"] + [None] * 13 + [code])
+        wb.save(tmp_path / "data.xlsx")
+        output = tmp_path / "no-audio.json"
+        if previous is not None:
+            output.write_text(json.dumps(previous), encoding="utf-8")
+        with patch.object(check_audio, "DATA_FILE", tmp_path / "data.xlsx"), \
+             patch.object(check_audio, "OUTPUT_FILE", output), \
+             patch.object(check_audio, "DELAY", 0), \
+             patch.object(check_audio, "check_audio", counts.get):
+            check_audio.main()
+        return json.loads(output.read_text(encoding="utf-8"))
+
+    def test_a_failed_request_keeps_the_earlier_answer(self, tmp_path):
+        assert self._run(tmp_path, self.COUNTS, ["equcab1", "felcat1"]) == ["canlup1", "equcab1"]
+
+    def test_the_list_stays_when_every_request_fails(self, tmp_path):
+        assert self._run(tmp_path, dict.fromkeys(self.COUNTS, -1), ["canlup1", "equcab1"]) == ["canlup1", "equcab1"]
+
+    def test_first_run_without_a_list(self, tmp_path):
+        assert self._run(tmp_path, self.COUNTS, None) == ["canlup1"]
+
+
+# ── Wikipedia links ─────────────────────────────────────
+
+class TestWikipediaJson:
+    """data/wikipedia.json covers the workbook and holds usable titles."""
+
+    def test_every_species_was_looked_up(self):
+        names = {s["scientificName"] for s in wiki.read_species(build.DATA_FILE)}
+        titles = json.loads(build.WIKIPEDIA_FILE.read_text(encoding="utf-8"))
+        assert set(titles) == names, "run scripts/fetch_wikipedia_titles.py"
+
+    def test_titles_are_nonempty_strings_of_a_known_language(self):
+        titles = json.loads(build.WIKIPEDIA_FILE.read_text(encoding="utf-8"))
+        for name, by_lang in titles.items():
+            assert set(by_lang) <= {"ja", "en"}, name
+            assert all(isinstance(t, str) and t.strip() for t in by_lang.values()), name
+
+
+class TestWikipediaLinks:
+    """The species page links to the articles of data/wikipedia.json only."""
+
+    def _links(self, tmp_path, titles, **overrides):
+        animal = {**TestGenerateSpeciesPages()._make_animal(), **overrides}
+        with patch.object(build, "_WIKIPEDIA", titles):
+            build.generate_species_pages([animal], tmp_path)
+        page = (tmp_path / "species" / "B001" / "index.html").read_text(encoding="utf-8")
+        assert "{{" not in page
+        return page, dict(re.findall(r'<a href="([^"]+)"[^>]*data-link-kind="(wiki-\w+)"', page))
+
+    def test_links_use_the_titles(self, tmp_path):
+        titles = {"Passer montanus": {"ja": "スズメ", "en": "Schlegel's sparrow & co?"}}
+        _, links = self._links(tmp_path, titles)
+        assert links == {
+            "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%83%A1": "wiki-ja",
+            "https://en.wikipedia.org/wiki/Schlegel%27s_sparrow_%26_co%3F": "wiki-en",
+        }
+
+    @pytest.mark.parametrize("lang", ["ja", "en"])
+    def test_a_language_without_an_article_has_no_link(self, tmp_path, lang):
+        _, links = self._links(tmp_path, {"Passer montanus": {lang: "X"}})
+        assert links == {f"https://{lang}.wikipedia.org/wiki/X": f"wiki-{lang}"}
+
+    @pytest.mark.parametrize("titles", [{}, {"Passer montanus": {}}])
+    def test_a_species_without_links_has_no_links_section(self, tmp_path, titles):
+        page, links = self._links(tmp_path, titles, imageRef="", audioRef="")
+        assert not links
+        assert 'data-i18n="linksSection"' not in page
+
+    def test_the_section_stays_with_one_link(self, tmp_path):
+        page, _ = self._links(tmp_path, {}, audioRef="")
+        assert 'data-i18n="linksSection"' in page
+
+
+class FakeWikipedia:
+    """Answers for request_json() of fetch_wikipedia_titles.py."""
+
+    def __init__(self, sitelinks=(), pages=None, redirects=None, split=False):
+        self.sitelinks, self.pages, self.redirects = sitelinks, pages or {}, redirects or {}
+        self.split = split  # answer one page at a time, with `continue`
+
+    def __call__(self, url, params):
+        if "wikidata" in url:
+            return {"results": {"bindings": [
+                {"name": {"value": n}, "lang": {"value": code}, "title": {"value": t}}
+                for n, code, t in self.sitelinks if json.dumps(n) in params["query"]
+            ]}}
+        lang = url[len("https://"):].split(".")[0]
+        steps, found = [], []
+        for title in params["titles"].split("|"):
+            while (lang, title) in self.redirects:
+                step = {"from": title, **self.redirects[lang, title]}
+                steps.append(step)
+                title = step["to"]
+            page = self.pages.get((lang, title))
+            if page is None:
+                found.append({"title": title, "missing": True})
+            elif params["prop"] == "pageprops":
+                found.append({"title": title, **({"pageprops": {"disambiguation": ""}} if page == "disambiguation" else {})})
+            else:
+                found.append({"title": title, "revisions": [{"slots": {"main": {"content": page}}}]})
+        if not self.split:
+            return {"query": {"redirects": steps, "pages": found}}
+        at = params.get("at", 0)
+        rest = {"continue": {"at": at + 1}} if at + 1 < len(found) else {}
+        return {"query": {"redirects": steps, "pages": found[at:at + 1]}, **rest}
+
+
+class TestFetchWikipediaTitles:
+    """fetch_wikipedia_titles.py: which article a species gets."""
+
+    TIGER = {"id": "M001", "nameJA": "トラ（ベンガルトラ）", "scientificName": "Panthera tigris", "nameEN": "Tiger"}
+
+    def _find(self, species=None, **answers):
+        species = {**self.TIGER, **(species or {})}
+        with patch.object(wiki, "request_json", FakeWikipedia(**answers)):
+            titles, by_name = wiki.find_titles([species])
+        return titles["Panthera tigris"], by_name
+
+    def test_the_article_of_wikidata_comes_first(self):
+        titles, by_name = self._find(
+            sitelinks=[("Panthera tigris", "ja", "トラ")],
+            pages={("ja", "トラ"): "", ("ja", "ベンガルトラ"): "Panthera", ("en", "Tiger"): "Panthera tigris"},
+        )
+        assert titles == {"ja": "トラ", "en": "Tiger"}
+        assert by_name == [("M001", "en", "Tiger")]
+
+    @pytest.mark.parametrize("pages, expected", [
+        ({("ja", "ベンガルトラ"): "Panthera", ("ja", "トラ"): "Panthera"}, "ベンガルトラ"),
+        ({("ja", "トラ"): "Panthera"}, "トラ"),
+        ({("ja", "ベンガルトラ"): "disambiguation", ("ja", "トラ"): "Panthera"}, "トラ"),
+        ({("ja", "ベンガルトラ"): "a racehorse", ("ja", "トラ"): "Panthera"}, "トラ"),
+        ({("ja", "ベンガルトラ"): "a racehorse"}, None),
+        ({("ja", "トラ（ベンガルトラ）"): "Panthera"}, None),
+        ({("ja", "Panthera tigris"): "Panthera"}, "Panthera tigris"),
+    ])
+    def test_names_from_the_most_specific_one(self, pages, expected):
+        assert self._find(pages=pages)[0].get("ja") == expected
+
+    @pytest.mark.parametrize("title", ["gone", "list"])
+    def test_a_wikidata_link_without_an_article_falls_back_to_the_name(self, title):
+        titles, _ = self._find(
+            sitelinks=[("Panthera tigris", "en", title)],
+            pages={("en", "list"): "disambiguation", ("en", "Tiger"): "Panthera"},
+        )
+        assert titles == {"en": "Tiger"}
+
+    @pytest.mark.parametrize("step, expected", [
+        ({"to": "Big cat"}, "Big cat"),
+        ({"to": "Big cat", "tofragment": "Tiger"}, "Tiger"),
+    ])
+    def test_a_redirect_gives_its_target_unless_it_leads_to_a_section(self, step, expected):
+        titles, _ = self._find(pages={("en", "Big cat"): "Panthera"}, redirects={("en", "Tiger"): step})
+        assert titles == {"en": expected}
+
+    def test_an_answer_in_parts_is_read_to_the_end(self):
+        titles, _ = self._find(
+            pages={("en", "Panthera tigris"): "Panthera", ("ja", "トラ"): "Panthera"}, split=True,
+        )
+        assert titles == {"en": "Panthera tigris", "ja": "トラ"}
+
+    def _main(self, tmp_path, answer):
+        output = tmp_path / "wikipedia.json"
+        output.write_text("earlier", encoding="utf-8")
+        with patch.object(wiki, "read_species", lambda _: [self.TIGER]), \
+             patch.object(wiki, "OUTPUT_FILE", output), patch.object(wiki, "request_json", answer):
+            try:
+                wiki.main()
+            finally:
+                self.written = output.read_text(encoding="utf-8")
+
+    def test_the_list_is_written(self, tmp_path):
+        self._main(tmp_path, FakeWikipedia(pages={("en", "Tiger"): "Panthera"}))
+        assert json.loads(self.written) == {"Panthera tigris": {"en": "Tiger"}}
+
+    def test_nothing_is_written_when_a_request_fails(self, tmp_path):
+        def fail(url, params):
+            return {"error": {"code": "ratelimited"}} if "wikidata" not in url else {"results": {"bindings": []}}
+        with pytest.raises(RuntimeError, match="ratelimited"):
+            self._main(tmp_path, fail)
+        assert self.written == "earlier"
+
+    @pytest.mark.parametrize("status, tries", [(429, 4), (503, 4), (404, 1)])
+    def test_a_busy_server_is_asked_again(self, status, tries):
+        error = urllib.error.HTTPError("https://example.org", status, "", {"Retry-After": "7"}, None)
+        with patch.object(wiki.time, "sleep") as sleep, \
+             patch.object(wiki.urllib.request, "urlopen", side_effect=error) as urlopen:
+            with pytest.raises(urllib.error.HTTPError):
+                wiki.request_json("https://example.org", {})
+        assert urlopen.call_count == tries
+        assert [c.args[0] for c in sleep.call_args_list].count(7) == tries - 1
 
 
 # ── JSON-LD injection safety ───────────────────────────
