@@ -1,0 +1,1189 @@
+{
+  "Accipiter gentilis": {
+    "en": "Eurasian goshawk",
+    "ja": "オオタカ"
+  },
+  "Acinonyx jubatus": {
+    "en": "Cheetah",
+    "ja": "チーター"
+  },
+  "Acrida cinerea": {
+    "en": "Acrida cinerea",
+    "ja": "ショウリョウバッタ"
+  },
+  "Acrocephalus orientalis": {
+    "en": "Oriental reed warbler",
+    "ja": "オオヨシキリ"
+  },
+  "Aedes albopictus": {
+    "en": "Aedes albopictus",
+    "ja": "ヒトスジシマカ"
+  },
+  "Aegithalos caudatus": {
+    "en": "Long-tailed tit",
+    "ja": "エナガ"
+  },
+  "Ailuropoda melanoleuca": {
+    "en": "Giant panda",
+    "ja": "ジャイアントパンダ"
+  },
+  "Aix galericulata": {
+    "en": "Mandarin duck",
+    "ja": "オシドリ"
+  },
+  "Alauda arvensis": {
+    "en": "Eurasian skylark",
+    "ja": "ヒバリ"
+  },
+  "Alcedo atthis": {
+    "en": "Common kingfisher",
+    "ja": "カワセミ"
+  },
+  "Aldabrachelys gigantea": {
+    "en": "Aldabra giant tortoise",
+    "ja": "アルダブラゾウガメ"
+  },
+  "Alligator mississippiensis": {
+    "en": "American alligator",
+    "ja": "アメリカアリゲーター"
+  },
+  "Alouatta seniculus": {
+    "en": "Colombian red howler",
+    "ja": "ホエザル属"
+  },
+  "Alpheus bellulus": {
+    "en": "Tiger pistol shrimp",
+    "ja": "ニシキテッポウエビ"
+  },
+  "Amphiprion ocellaris": {
+    "en": "Ocellaris clownfish",
+    "ja": "カクレクマノミ"
+  },
+  "Anas crecca": {
+    "en": "Eurasian teal",
+    "ja": "コガモ"
+  },
+  "Anas platyrhynchos": {
+    "en": "Mallard",
+    "ja": "マガモ"
+  },
+  "Anas zonorhyncha": {
+    "en": "Eastern spot-billed duck",
+    "ja": "カルガモ"
+  },
+  "Andrias davidianus": {
+    "en": "Chinese giant salamander",
+    "ja": "チュウゴクオオサンショウウオ"
+  },
+  "Andrias japonicus": {
+    "en": "Japanese giant salamander",
+    "ja": "オオサンショウウオ"
+  },
+  "Anotogaster sieboldii": {
+    "en": "Anotogaster sieboldii",
+    "ja": "オニヤンマ"
+  },
+  "Anser fabalis": {
+    "en": "Taiga bean goose",
+    "ja": "ヒシクイ"
+  },
+  "Apis cerana japonica": {
+    "en": "Apis cerana japonica",
+    "ja": "ニホンミツバチ"
+  },
+  "Apis mellifera": {
+    "en": "Western honey bee",
+    "ja": "セイヨウミツバチ"
+  },
+  "Aptenodytes forsteri": {
+    "en": "Emperor penguin",
+    "ja": "コウテイペンギン"
+  },
+  "Apteryx mantelli": {
+    "en": "North Island brown kiwi"
+  },
+  "Apus pacificus": {
+    "en": "Pacific swift",
+    "ja": "アマツバメ"
+  },
+  "Archilochus colubris": {
+    "en": "Ruby-throated hummingbird",
+    "ja": "ノドアカハチドリ"
+  },
+  "Ardea alba": {
+    "en": "Great egret",
+    "ja": "ダイサギ"
+  },
+  "Ardea cinerea": {
+    "en": "Grey heron",
+    "ja": "アオサギ"
+  },
+  "Armadillidium vulgare": {
+    "en": "Armadillidium vulgare",
+    "ja": "オカダンゴムシ"
+  },
+  "Balaenoptera borealis": {
+    "en": "Sei whale",
+    "ja": "イワシクジラ"
+  },
+  "Bambusicola thoracicus": {
+    "en": "Chinese bamboo partridge",
+    "ja": "コジュケイ"
+  },
+  "Bombycilla japonica": {
+    "en": "Japanese waxwing",
+    "ja": "ヒレンジャク"
+  },
+  "Bos taurus": {
+    "en": "Cattle",
+    "ja": "ウシ"
+  },
+  "Buergeria buergeri": {
+    "en": "Kajika frog",
+    "ja": "カジカガエル"
+  },
+  "Bufo japonicus": {
+    "en": "Japanese common toad",
+    "ja": "ニホンヒキガエル"
+  },
+  "Buteo japonicus": {
+    "en": "Eastern buzzard",
+    "ja": "ノスリ"
+  },
+  "Cacatua galerita": {
+    "en": "Sulphur-crested cockatoo",
+    "ja": "キバタン"
+  },
+  "Calonectris leucomelas": {
+    "en": "Streaked shearwater",
+    "ja": "オオミズナギドリ"
+  },
+  "Camelus dromedarius": {
+    "en": "Dromedary",
+    "ja": "ヒトコブラクダ"
+  },
+  "Canis latrans": {
+    "en": "Coyote",
+    "ja": "コヨーテ"
+  },
+  "Canis lupus": {
+    "en": "Wolf",
+    "ja": "オオカミ"
+  },
+  "Canis lupus familiaris": {
+    "en": "Dog",
+    "ja": "イヌ"
+  },
+  "Capra aegagrus hircus": {
+    "en": "Goat",
+    "ja": "ヤギ"
+  },
+  "Capricornis crispus": {
+    "en": "Japanese serow",
+    "ja": "ニホンカモシカ"
+  },
+  "Caretta caretta": {
+    "en": "Loggerhead sea turtle",
+    "ja": "アカウミガメ"
+  },
+  "Castor canadensis": {
+    "en": "North American beaver",
+    "ja": "アメリカビーバー"
+  },
+  "Cavia porcellus": {
+    "en": "Guinea pig",
+    "ja": "モルモット"
+  },
+  "Cephonodes hylas": {
+    "en": "Cephonodes hylas",
+    "ja": "オオスカシバ"
+  },
+  "Ceratotherium simum": {
+    "en": "White rhinoceros",
+    "ja": "シロサイ"
+  },
+  "Cervus nippon": {
+    "en": "Sika deer",
+    "ja": "ニホンジカ"
+  },
+  "Charadrius dubius": {
+    "en": "Little ringed plover",
+    "ja": "コチドリ"
+  },
+  "Chelidonichthys spinosus": {
+    "en": "Spiny red gurnard",
+    "ja": "ホウボウ"
+  },
+  "Chlamydosaurus kingii": {
+    "en": "Frilled lizard",
+    "ja": "エリマキトカゲ"
+  },
+  "Chloris sinica": {
+    "en": "Oriental greenfinch",
+    "ja": "カワラヒワ"
+  },
+  "Choloepus didactylus": {
+    "en": "Linnaeus's two-toed sloth",
+    "ja": "フタユビナマケモノ"
+  },
+  "Chroicocephalus ridibundus": {
+    "en": "Black-headed gull",
+    "ja": "ユリカモメ"
+  },
+  "Ciconia boyciana": {
+    "en": "Oriental stork",
+    "ja": "コウノトリ"
+  },
+  "Cinclus pallasii": {
+    "en": "Brown dipper",
+    "ja": "カワガラス"
+  },
+  "Coenobita rugosus": {
+    "en": "Coenobita rugosus",
+    "ja": "ヤドカリ"
+  },
+  "Columba livia": {
+    "en": "Rock dove",
+    "ja": "カワラバト"
+  },
+  "Conocephalus melaenus": {
+    "en": "Conocephalus melaenus",
+    "ja": "ササキリ"
+  },
+  "Corvus corone": {
+    "en": "Carrion crow",
+    "ja": "ハシボソガラス"
+  },
+  "Corvus macrorhynchos": {
+    "en": "Large-billed crow",
+    "ja": "ハシブトガラス"
+  },
+  "Coturnix japonica": {
+    "en": "Japanese quail",
+    "ja": "ウズラ"
+  },
+  "Crocodylus porosus": {
+    "en": "Saltwater crocodile",
+    "ja": "イリエワニ"
+  },
+  "Crocuta crocuta": {
+    "en": "Spotted hyena",
+    "ja": "ブチハイエナ"
+  },
+  "Crotalus adamanteus": {
+    "en": "Eastern diamondback rattlesnake",
+    "ja": "ヒガシダイヤガラガラ"
+  },
+  "Crotalus atrox": {
+    "en": "Western diamondback rattlesnake",
+    "ja": "ガラガラヘビ属"
+  },
+  "Cryptotympana facialis": {
+    "ja": "クマゼミ"
+  },
+  "Cuculus canorus": {
+    "en": "Common cuckoo",
+    "ja": "カッコウ"
+  },
+  "Cuculus optatus": {
+    "en": "Oriental cuckoo",
+    "ja": "ツツドリ"
+  },
+  "Cuculus poliocephalus": {
+    "en": "Lesser cuckoo",
+    "ja": "ホトトギス"
+  },
+  "Cyanopica cyanus": {
+    "en": "Azure-winged magpie",
+    "ja": "オナガ"
+  },
+  "Cyanoptila cyanomelana": {
+    "en": "Blue-and-white flycatcher",
+    "ja": "オオルリ"
+  },
+  "Cybister japonicus": {
+    "en": "Cybister chinensis",
+    "ja": "ゲンゴロウ"
+  },
+  "Cygnus columbianus": {
+    "en": "Tundra swan",
+    "ja": "コハクチョウ"
+  },
+  "Cygnus cygnus": {
+    "en": "Whooper swan",
+    "ja": "オオハクチョウ"
+  },
+  "Cynops orientalis": {
+    "en": "Chinese fire belly newt",
+    "ja": "チュウゴクイモリ"
+  },
+  "Cynops pyrrhogaster": {
+    "en": "Japanese fire-bellied newt",
+    "ja": "アカハライモリ"
+  },
+  "Cyprinus carpio": {
+    "en": "Common carp",
+    "ja": "コイ"
+  },
+  "Dacelo novaeguineae": {
+    "en": "Laughing kookaburra",
+    "ja": "ワライカワセミ"
+  },
+  "Dasypus novemcinctus": {
+    "en": "Nine-banded armadillo",
+    "ja": "ココノオビアルマジロ"
+  },
+  "Dendrobates tinctorius": {
+    "en": "Dyeing poison dart frog",
+    "ja": "アイゾメヤドクガエル"
+  },
+  "Dendrocopos major": {
+    "en": "Great spotted woodpecker",
+    "ja": "アカゲラ"
+  },
+  "Dryophytes japonicus": {
+    "en": "Japanese tree frog",
+    "ja": "ニホンアマガエル"
+  },
+  "Dyscophus guineti": {
+    "en": "Dyscophus guineti",
+    "ja": "サビトマトガエル"
+  },
+  "Echinotriton andersoni": {
+    "en": "Anderson's crocodile newt",
+    "ja": "イボイモリ"
+  },
+  "Elaphe climacophora": {
+    "en": "Japanese rat snake",
+    "ja": "アオダイショウ"
+  },
+  "Elephas maximus": {
+    "en": "Asian elephant",
+    "ja": "アジアゾウ"
+  },
+  "Eleutherodactylus coqui": {
+    "en": "Common coquí",
+    "ja": "コキーコヤスガエル"
+  },
+  "Emberiza cioides": {
+    "en": "Meadow bunting",
+    "ja": "ホオジロ"
+  },
+  "Enhydra lutris": {
+    "en": "Sea otter",
+    "ja": "ラッコ"
+  },
+  "Eophona personata": {
+    "en": "Japanese grosbeak",
+    "ja": "イカル"
+  },
+  "Equus asinus": {
+    "en": "Donkey",
+    "ja": "ロバ"
+  },
+  "Equus caballus": {
+    "en": "Horse",
+    "ja": "ウマ"
+  },
+  "Equus quagga": {
+    "en": "Plains zebra",
+    "ja": "サバンナシマウマ"
+  },
+  "Eublepharis macularius": {
+    "en": "Leopard gecko",
+    "ja": "ヒョウモントカゲモドキ"
+  },
+  "Euhadra peliomphala": {
+    "en": "Euhadra peliomphala",
+    "ja": "ミスジマイマイ"
+  },
+  "Eurystomus orientalis": {
+    "en": "Oriental dollarbird",
+    "ja": "ブッポウソウ"
+  },
+  "Fejervarya kawamurai": {
+    "en": "Fejervarya kawamurai",
+    "ja": "ヌマガエル"
+  },
+  "Felis catus": {
+    "en": "Cat",
+    "ja": "ネコ"
+  },
+  "Ficedula narcissina": {
+    "en": "Narcissus flycatcher",
+    "ja": "キビタキ"
+  },
+  "Furcifer pardalis": {
+    "en": "Panther chameleon",
+    "ja": "パンサーカメレオン"
+  },
+  "Gallinago gallinago": {
+    "en": "Common snipe",
+    "ja": "タシギ"
+  },
+  "Gallinula chloropus": {
+    "en": "Common moorhen",
+    "ja": "バン (鳥類)"
+  },
+  "Gallus gallus domesticus": {
+    "en": "Chicken",
+    "ja": "ニワトリ"
+  },
+  "Gampsocleis buergeri": {
+    "en": "Gampsocleis buergeri",
+    "ja": "キリギリス"
+  },
+  "Garrulus glandarius": {
+    "en": "Eurasian jay",
+    "ja": "カケス"
+  },
+  "Gavia stellata": {
+    "en": "Red-throated loon",
+    "ja": "アビ"
+  },
+  "Gavialis gangeticus": {
+    "en": "Gharial",
+    "ja": "インドガビアル"
+  },
+  "Gekko gecko": {
+    "en": "Tokay gecko",
+    "ja": "トッケイヤモリ"
+  },
+  "Gekko japonicus": {
+    "en": "Schlegel's Japanese gecko",
+    "ja": "ニホンヤモリ"
+  },
+  "Giraffa camelopardalis": {
+    "en": "Northern giraffe",
+    "ja": "キリン"
+  },
+  "Gloydius blomhoffii": {
+    "en": "Mamushi",
+    "ja": "ニホンマムシ"
+  },
+  "Gorilla gorilla": {
+    "en": "Western gorilla",
+    "ja": "ニシゴリラ"
+  },
+  "Graptopsaltria nigrofuscata": {
+    "en": "Graptopsaltria nigrofuscata",
+    "ja": "アブラゼミ"
+  },
+  "Gromphadorhina portentosa": {
+    "en": "Madagascar hissing cockroach"
+  },
+  "Grus japonensis": {
+    "en": "Red-crowned crane",
+    "ja": "タンチョウ"
+  },
+  "Grus monacha": {
+    "en": "Hooded crane",
+    "ja": "ナベヅル"
+  },
+  "Gryllotalpa orientalis": {
+    "en": "Gryllotalpa orientalis",
+    "ja": "ケラ"
+  },
+  "Haemulon sciurus": {
+    "en": "Bluestriped grunt"
+  },
+  "Halcyon coromanda": {
+    "en": "Ruddy kingfisher",
+    "ja": "アカショウビン"
+  },
+  "Haliaeetus albicilla": {
+    "en": "White-tailed eagle",
+    "ja": "オジロワシ"
+  },
+  "Haliaeetus leucocephalus": {
+    "en": "Bald eagle",
+    "ja": "ハクトウワシ"
+  },
+  "Hexacentrus japonicus": {
+    "ja": "ウマオイ"
+  },
+  "Hippopotamus amphibius": {
+    "en": "Hippopotamus",
+    "ja": "カバ"
+  },
+  "Hirundo rustica": {
+    "en": "Barn swallow",
+    "ja": "ツバメ"
+  },
+  "Homarus americanus": {
+    "en": "American lobster"
+  },
+  "Horornis diphone": {
+    "en": "Japanese bush warbler",
+    "ja": "ウグイス"
+  },
+  "Hyalessa maculaticollis": {
+    "en": "Hyalessa maculaticollis",
+    "ja": "ミンミンゼミ"
+  },
+  "Hydrochoerus hydrochaeris": {
+    "en": "Capybara",
+    "ja": "カピバラ"
+  },
+  "Hyla arborea": {
+    "en": "European tree frog"
+  },
+  "Hyla meridionalis": {
+    "en": "Mediterranean tree frog"
+  },
+  "Hylobates lar": {
+    "en": "Lar gibbon",
+    "ja": "シロテテナガザル"
+  },
+  "Hypotaenidia okinawae": {
+    "en": "Okinawa rail",
+    "ja": "ヤンバルクイナ"
+  },
+  "Hypsipetes amaurotis": {
+    "en": "Brown-eared bulbul",
+    "ja": "ヒヨドリ"
+  },
+  "Iguana iguana": {
+    "en": "Green iguana",
+    "ja": "グリーンイグアナ"
+  },
+  "Ketupa blakistoni": {
+    "en": "Blakiston's fish owl",
+    "ja": "シマフクロウ"
+  },
+  "Kurixalus eiffingeri": {
+    "en": "Kurixalus eiffingeri",
+    "ja": "アイフィンガーガエル"
+  },
+  "Lagopus muta": {
+    "en": "Rock ptarmigan",
+    "ja": "ライチョウ"
+  },
+  "Lanius bucephalus": {
+    "en": "Bull-headed shrike",
+    "ja": "モズ"
+  },
+  "Larus crassirostris": {
+    "en": "Black-tailed gull",
+    "ja": "ウミネコ"
+  },
+  "Larvivora akahige": {
+    "en": "Japanese robin",
+    "ja": "コマドリ"
+  },
+  "Lemur catta": {
+    "en": "Ring-tailed lemur",
+    "ja": "ワオキツネザル"
+  },
+  "Lepus brachyurus": {
+    "en": "Japanese hare",
+    "ja": "ニホンノウサギ"
+  },
+  "Lithobates catesbeianus": {
+    "en": "American bullfrog",
+    "ja": "ウシガエル"
+  },
+  "Locusta migratoria": {
+    "en": "Migratory locust",
+    "ja": "トノサマバッタ"
+  },
+  "Loxoblemmus doenitzi": {
+    "ja": "ミツカドコオロギ"
+  },
+  "Loxodonta africana": {
+    "en": "African bush elephant",
+    "ja": "アフリカゾウ"
+  },
+  "Luscinia megarhynchos": {
+    "en": "Common nightingale",
+    "ja": "サヨナキドリ"
+  },
+  "Lutra lutra": {
+    "en": "Eurasian otter",
+    "ja": "ユーラシアカワウソ"
+  },
+  "Lutra nippon": {
+    "en": "Japanese otter",
+    "ja": "ニホンカワウソ"
+  },
+  "Lyristes japonicus": {
+    "ja": "エゾゼミ"
+  },
+  "Macaca fuscata": {
+    "en": "Japanese macaque",
+    "ja": "ニホンザル"
+  },
+  "Manis javanica": {
+    "en": "Sunda pangolin",
+    "ja": "マレーセンザンコウ"
+  },
+  "Martes melampus": {
+    "en": "Japanese marten",
+    "ja": "ニホンテン"
+  },
+  "Mecopoda nipponensis": {
+    "ja": "クツワムシ"
+  },
+  "Megaceryle lugubris": {
+    "en": "Crested kingfisher",
+    "ja": "ヤマセミ"
+  },
+  "Megaptera novaeangliae": {
+    "en": "Humpback whale",
+    "ja": "ザトウクジラ"
+  },
+  "Meimuna opalifera": {
+    "en": "Sinfonia opalifera",
+    "ja": "ツクツクボウシ"
+  },
+  "Meloimorpha japonica": {
+    "en": "Meloimorpha japonica",
+    "ja": "スズムシ"
+  },
+  "Melopsittacus undulatus": {
+    "en": "Budgerigar",
+    "ja": "セキセイインコ"
+  },
+  "Menura novaehollandiae": {
+    "en": "Superb lyrebird",
+    "ja": "コトドリ"
+  },
+  "Mephitis mephitis": {
+    "en": "Striped skunk",
+    "ja": "シマスカンク"
+  },
+  "Mesocricetus auratus": {
+    "en": "Golden hamster",
+    "ja": "ゴールデンハムスター"
+  },
+  "Microhyla ornata": {
+    "en": "Microhyla ornata"
+  },
+  "Milvus migrans": {
+    "en": "Black kite",
+    "ja": "トビ"
+  },
+  "Mizuhopecten yessoensis": {
+    "en": "Mizuhopecten yessoensis",
+    "ja": "ホタテガイ"
+  },
+  "Mogera imaizumii": {
+    "en": "Small Japanese mole",
+    "ja": "アズマモグラ"
+  },
+  "Monticola solitarius": {
+    "en": "Blue rock thrush",
+    "ja": "イソヒヨドリ"
+  },
+  "Motacilla alba": {
+    "en": "White wagtail",
+    "ja": "タイリクハクセキレイ"
+  },
+  "Motacilla cinerea": {
+    "en": "Grey wagtail",
+    "ja": "キセキレイ"
+  },
+  "Motacilla grandis": {
+    "en": "Japanese wagtail",
+    "ja": "セグロセキレイ"
+  },
+  "Mus musculus": {
+    "en": "House mouse",
+    "ja": "ハツカネズミ"
+  },
+  "Musca domestica": {
+    "en": "Housefly",
+    "ja": "イエバエ"
+  },
+  "Muscicapa dauurica": {
+    "en": "Asian brown flycatcher",
+    "ja": "コサメビタキ"
+  },
+  "Nibea mitsukurii": {
+    "en": "Nibea mitsukurii",
+    "ja": "ニベ"
+  },
+  "Ninox scutulata": {
+    "en": "Brown boobook",
+    "ja": "アオバズク"
+  },
+  "Nipponia nippon": {
+    "en": "Crested ibis",
+    "ja": "トキ"
+  },
+  "Nisaetus nipalensis": {
+    "en": "Mountain hawk-eagle",
+    "ja": "クマタカ"
+  },
+  "Nyctereutes procyonoides": {
+    "en": "Common raccoon dog",
+    "ja": "Nyctereutes procyonoides"
+  },
+  "Nycticorax nycticorax": {
+    "en": "Black-crowned night heron",
+    "ja": "ゴイサギ"
+  },
+  "Nymphicus hollandicus": {
+    "en": "Cockatiel",
+    "ja": "オカメインコ"
+  },
+  "Ochotona hyperborea": {
+    "en": "Northern pika",
+    "ja": "キタナキウサギ"
+  },
+  "Ocypode stimpsoni": {
+    "en": "Ocypode stimpsoni",
+    "ja": "スナガニ"
+  },
+  "Odobenus rosmarus": {
+    "en": "Walrus",
+    "ja": "セイウチ"
+  },
+  "Odontodactylus scyllarus": {
+    "en": "Odontodactylus scyllarus",
+    "ja": "モンハナシャコ"
+  },
+  "Odorrana ishikawae": {
+    "en": "Ishikawa's frog",
+    "ja": "オキナワイシカワガエル"
+  },
+  "Oecanthus longicauda": {
+    "ja": "カンタン (昆虫)"
+  },
+  "Ophiophagus hannah": {
+    "en": "King cobra",
+    "ja": "キングコブラ"
+  },
+  "Oplegnathus fasciatus": {
+    "en": "Barred knifejaw",
+    "ja": "イシダイ"
+  },
+  "Opsanus tau": {
+    "en": "Oyster toadfish",
+    "ja": "ガマアンコウ目"
+  },
+  "Orcinus orca": {
+    "en": "Orca",
+    "ja": "シャチ"
+  },
+  "Ornebius kanetataki": {
+    "ja": "カネタタキ"
+  },
+  "Orycteropus afer": {
+    "en": "Aardvark",
+    "ja": "ツチブタ"
+  },
+  "Osphranter rufus": {
+    "en": "Red kangaroo",
+    "ja": "アカカンガルー"
+  },
+  "Ostracion cubicus": {
+    "en": "Yellow boxfish",
+    "ja": "ミナミハコフグ"
+  },
+  "Otus sunia": {
+    "en": "Oriental scops owl",
+    "ja": "コノハズク"
+  },
+  "Ovis aries": {
+    "en": "Sheep",
+    "ja": "ヒツジ"
+  },
+  "Pagrus major": {
+    "en": "Pagrus major",
+    "ja": "マダイ"
+  },
+  "Pan troglodytes": {
+    "en": "Chimpanzee",
+    "ja": "チンパンジー"
+  },
+  "Panthera leo": {
+    "en": "Lion",
+    "ja": "ライオン"
+  },
+  "Panthera onca": {
+    "en": "Jaguar",
+    "ja": "ジャガー"
+  },
+  "Panthera pardus": {
+    "en": "Leopard",
+    "ja": "ヒョウ"
+  },
+  "Panthera tigris": {
+    "en": "Tiger",
+    "ja": "トラ"
+  },
+  "Panulirus japonicus": {
+    "en": "Japanese spiny lobster",
+    "ja": "イセエビ"
+  },
+  "Parus minor": {
+    "en": "Cinereous tit",
+    "ja": "シジュウカラ"
+  },
+  "Passer montanus": {
+    "en": "Eurasian tree sparrow",
+    "ja": "スズメ"
+  },
+  "Pavo cristatus": {
+    "en": "Indian peafowl",
+    "ja": "インドクジャク"
+  },
+  "Pelodiscus sinensis": {
+    "en": "Chinese softshell turtle",
+    "ja": "スッポン"
+  },
+  "Pelophylax nigromaculatus": {
+    "en": "Pelophylax nigromaculatus",
+    "ja": "トノサマガエル"
+  },
+  "Pelophylax porosus": {
+    "en": "Daruma pond frog",
+    "ja": "ダルマガエル"
+  },
+  "Pennahia argentata": {
+    "ja": "シログチ"
+  },
+  "Pentalagus furnessi": {
+    "en": "Amami rabbit",
+    "ja": "アマミノクロウサギ"
+  },
+  "Pericrocotus divaricatus": {
+    "en": "Ashy minivet",
+    "ja": "サンショウクイ"
+  },
+  "Petaurista leucogenys": {
+    "en": "Japanese giant flying squirrel",
+    "ja": "ムササビ"
+  },
+  "Phalacrocorax capillatus": {
+    "en": "Japanese cormorant",
+    "ja": "ウミウ"
+  },
+  "Phascolarctos cinereus": {
+    "en": "Koala",
+    "ja": "コアラ"
+  },
+  "Phasianus versicolor": {
+    "en": "Green pheasant",
+    "ja": "キジ"
+  },
+  "Phoca largha": {
+    "en": "Spotted seal",
+    "ja": "ゴマフアザラシ"
+  },
+  "Phoenicopterus roseus": {
+    "en": "Greater flamingo",
+    "ja": "オオフラミンゴ"
+  },
+  "Phoenicurus auroreus": {
+    "en": "Daurian redstart",
+    "ja": "ジョウビタキ"
+  },
+  "Phyllobates aurotaenia": {
+    "en": "Phyllobates aurotaenia"
+  },
+  "Phylloscopus coronatus": {
+    "en": "Eastern crowned warbler",
+    "ja": "センダイムシクイ"
+  },
+  "Phylloscopus xanthodryas": {
+    "en": "Japanese leaf warbler",
+    "ja": "メボソムシクイ"
+  },
+  "Physeter macrocephalus": {
+    "en": "Sperm whale",
+    "ja": "マッコウクジラ"
+  },
+  "Picus awokera": {
+    "en": "Japanese green woodpecker",
+    "ja": "アオゲラ"
+  },
+  "Pipistrellus abramus": {
+    "en": "Japanese pipistrelle",
+    "ja": "アブラコウモリ"
+  },
+  "Platypleura kaempferi": {
+    "ja": "ニイニイゼミ"
+  },
+  "Plestiodon japonicus": {
+    "en": "Plestiodon japonicus",
+    "ja": "ニホントカゲ"
+  },
+  "Pongo pygmaeus": {
+    "en": "Bornean orangutan",
+    "ja": "オランウータン"
+  },
+  "Porichthys notatus": {
+    "en": "Porichthys notatus"
+  },
+  "Procambarus clarkii": {
+    "en": "Procambarus clarkii",
+    "ja": "アメリカザリガニ"
+  },
+  "Procyon lotor": {
+    "en": "Raccoon",
+    "ja": "アライグマ"
+  },
+  "Psittacus erithacus": {
+    "en": "Grey parrot",
+    "ja": "ヨウム"
+  },
+  "Pteropus pselaphon": {
+    "en": "Bonin flying fox",
+    "ja": "オガサワラオオコウモリ"
+  },
+  "Pygocentrus nattereri": {
+    "en": "Red-bellied piranha",
+    "ja": "ピラニア・ナッテリー"
+  },
+  "Pyxicephalus adspersus": {
+    "en": "African bullfrog",
+    "ja": "アフリカウシガエル"
+  },
+  "Ramphastos toco": {
+    "en": "Toco toucan",
+    "ja": "オニオオハシ"
+  },
+  "Rana japonica": {
+    "en": "Japanese brown frog",
+    "ja": "ニホンアカガエル"
+  },
+  "Rana ornativentris": {
+    "en": "Montane brown frog",
+    "ja": "ヤマアカガエル"
+  },
+  "Rana sakuraii": {
+    "en": "Stream brown frog",
+    "ja": "ナガレタゴガエル"
+  },
+  "Rana tagoi": {
+    "en": "Tago's brown frog",
+    "ja": "タゴガエル"
+  },
+  "Rangifer tarandus": {
+    "en": "Reindeer",
+    "ja": "トナカイ"
+  },
+  "Rattus norvegicus": {
+    "en": "Brown rat",
+    "ja": "ドブネズミ"
+  },
+  "Regulus regulus": {
+    "en": "Goldcrest",
+    "ja": "キクイタダキ"
+  },
+  "Rhinella marina": {
+    "en": "Cane toad",
+    "ja": "オオヒキガエル"
+  },
+  "Sarcophilus harrisii": {
+    "en": "Tasmanian devil",
+    "ja": "タスマニアデビル"
+  },
+  "Sciurus lis": {
+    "en": "Japanese squirrel",
+    "ja": "ニホンリス"
+  },
+  "Sebastiscus marmoratus": {
+    "en": "Sebastiscus marmoratus",
+    "ja": "カサゴ"
+  },
+  "Serinus canaria": {
+    "en": "Atlantic canary",
+    "ja": "カナリア"
+  },
+  "Silurus asotus": {
+    "en": "Amur catfish",
+    "ja": "ナマズ"
+  },
+  "Sittiparus varius": {
+    "en": "Varied tit",
+    "ja": "ヤマガラ"
+  },
+  "Sphenodon punctatus": {
+    "en": "Tuatara",
+    "ja": "ムカシトカゲ"
+  },
+  "Spodiopsar cineraceus": {
+    "en": "White-cheeked starling",
+    "ja": "ムクドリ"
+  },
+  "Stephanolepis cirrhifer": {
+    "en": "Stephanolepis cirrhifer",
+    "ja": "カワハギ"
+  },
+  "Streptopelia orientalis": {
+    "en": "Oriental turtle dove",
+    "ja": "キジバト"
+  },
+  "Strix uralensis": {
+    "en": "Ural owl",
+    "ja": "フクロウ"
+  },
+  "Struthio camelus": {
+    "en": "Common ostrich",
+    "ja": "ダチョウ"
+  },
+  "Suricata suricatta": {
+    "en": "Meerkat",
+    "ja": "ミーアキャット"
+  },
+  "Sus scrofa": {
+    "en": "Wild boar",
+    "ja": "イノシシ"
+  },
+  "Sus scrofa domesticus": {
+    "en": "Pig",
+    "ja": "ブタ"
+  },
+  "Svistella bifasciata": {},
+  "Syrmaticus soemmerringii": {
+    "en": "Copper pheasant",
+    "ja": "ヤマドリ"
+  },
+  "Tachybaptus ruficollis": {
+    "en": "Little grebe",
+    "ja": "カイツブリ"
+  },
+  "Takifugu rubripes": {
+    "en": "Takifugu rubripes",
+    "ja": "トラフグ"
+  },
+  "Tamias sibiricus": {
+    "en": "Siberian chipmunk",
+    "ja": "シベリアシマリス"
+  },
+  "Tanna japonensis": {
+    "en": "Tanna japonensis",
+    "ja": "ヒグラシ"
+  },
+  "Teleogryllus emma": {
+    "ja": "エンマコオロギ"
+  },
+  "Tenodera sinensis": {
+    "en": "Chinese mantis",
+    "ja": "オオカマキリ"
+  },
+  "Terpnosia vacua": {
+    "ja": "ハルゼミ"
+  },
+  "Terpsiphone atrocaudata": {
+    "en": "Black paradise flycatcher",
+    "ja": "サンコウチョウ"
+  },
+  "Trachemys scripta elegans": {
+    "en": "Red-eared slider",
+    "ja": "アカミミガメ"
+  },
+  "Treron sieboldii": {
+    "en": "White-bellied green pigeon",
+    "ja": "アオバト"
+  },
+  "Trichechus manatus": {
+    "en": "West Indian manatee",
+    "ja": "ニシインドマナティー"
+  },
+  "Trichiurus lepturus": {
+    "en": "Largehead hairtail",
+    "ja": "タチウオ"
+  },
+  "Troglodytes troglodytes": {
+    "en": "Eurasian wren",
+    "ja": "ミソサザイ"
+  },
+  "Truljalia hibinonis": {
+    "ja": "アオマツムシ"
+  },
+  "Trypoxylus dichotomus": {
+    "en": "Japanese rhinoceros beetle",
+    "ja": "カブトムシ"
+  },
+  "Turdus eunomus": {
+    "en": "Dusky thrush",
+    "ja": "ツグミ"
+  },
+  "Turdus pallidus": {
+    "en": "Pale thrush",
+    "ja": "シロハラ"
+  },
+  "Tursiops truncatus": {
+    "en": "Common bottlenose dolphin",
+    "ja": "ハンドウイルカ"
+  },
+  "Upupa epops": {
+    "en": "Common hoopoe",
+    "ja": "ヤツガシラ"
+  },
+  "Ursus arctos": {
+    "en": "Brown bear",
+    "ja": "ヒグマ"
+  },
+  "Ursus maritimus": {
+    "en": "Polar bear",
+    "ja": "ホッキョクグマ"
+  },
+  "Ursus thibetanus": {
+    "en": "Asian black bear",
+    "ja": "ツキノワグマ"
+  },
+  "Varanus komodoensis": {
+    "en": "Komodo dragon",
+    "ja": "コモドオオトカゲ"
+  },
+  "Velarifictorus micado": {
+    "en": "Velarifictorus micado",
+    "ja": "ツヅレサセコオロギ"
+  },
+  "Vespa mandarinia": {
+    "en": "Asian giant hornet",
+    "ja": "オオスズメバチ"
+  },
+  "Vicugna pacos": {
+    "en": "Alpaca",
+    "ja": "アルパカ"
+  },
+  "Vulpes vulpes japonica": {
+    "en": "Red fox",
+    "ja": "ホンドギツネ"
+  },
+  "Vulpes zerda": {
+    "en": "Fennec fox",
+    "ja": "フェネック"
+  },
+  "Vultur gryphus": {
+    "en": "Andean condor",
+    "ja": "コンドル"
+  },
+  "Xenogryllus marmoratus": {
+    "ja": "マツムシ"
+  },
+  "Xenopus laevis": {
+    "en": "African clawed frog",
+    "ja": "アフリカツメガエル"
+  },
+  "Yungipicus kizuki": {
+    "en": "Japanese pygmy woodpecker",
+    "ja": "コゲラ"
+  },
+  "Zalophus japonicus": {
+    "en": "Japanese sea lion",
+    "ja": "ニホンアシカ"
+  },
+  "Zhangixalus arboreus": {
+    "en": "Zhangixalus arboreus",
+    "ja": "モリアオガエル"
+  },
+  "Zhangixalus schlegelii": {
+    "en": "Zhangixalus schlegelii",
+    "ja": "シュレーゲルアオガエル"
+  },
+  "Zoothera dauma": {
+    "en": "Scaly thrush",
+    "ja": "トラツグミ"
+  },
+  "Zosterops japonicus": {
+    "en": "Warbling white-eye",
+    "ja": "メジロ"
+  }
+}

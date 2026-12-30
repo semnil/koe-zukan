@@ -34,6 +34,7 @@ TEMPLATE_FILE = PROJECT_ROOT / "templates" / "index.html"
 ICON_SPRITE_FILE = PROJECT_ROOT / "templates" / "icons.svg"
 ASSETS_DIR = PROJECT_ROOT / "assets"
 NO_AUDIO_FILE = PROJECT_ROOT / "data" / "no-audio.json"
+WIKIPEDIA_FILE = PROJECT_ROOT / "data" / "wikipedia.json"
 SITE_URL = "https://koe-zukan.semnil.com"
 
 # Master-data rules checked by validate_data() before anything is written.
@@ -86,6 +87,23 @@ def _build_audio_ref(aid, scientific_name, taxon_code):
     if taxon_code and taxon_code not in _NO_AUDIO:
         return f"https://search.macaulaylibrary.org/catalog?taxonCode={taxon_code}&mediaType=audio"
     return ""
+
+
+def _load_wikipedia():
+    """Load the Wikipedia article titles by scientific name and language."""
+    with open(WIKIPEDIA_FILE, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+_WIKIPEDIA = _load_wikipedia()
+
+
+def _build_wikipedia_ref(lang, scientific_name):
+    """Build the URL of the Wikipedia article, empty for a species without one in the language."""
+    title = _WIKIPEDIA.get(scientific_name, {}).get(lang)
+    if not title:
+        return ""
+    return f"https://{lang}.wikipedia.org/wiki/{quote(title.replace(' ', '_'), safe='')}"
 
 
 def extract_data(wb):
@@ -778,22 +796,31 @@ def generate_species_pages(animals, dist_dir):
                 f'aria-label="{audio_label} (新しいタブで開く)">'
                 f'{_icon("speaker")} {audio_label} {ext}</a>'
             )
-        links.append(
-            f'<a href="https://ja.wikipedia.org/wiki/{quote(a["nameJA"], safe="")}" '
-            f'target="_blank" rel="noopener" '
-            f'data-link-kind="wiki-ja" '
-            f'aria-label="Wikipedia 日本語版 (新しいタブで開く)">'
-            f'{_icon("book")} Wikipedia (JA) {ext}</a>'
-        )
-        if a.get("nameEN"):
+        wiki_ja = _build_wikipedia_ref("ja", a.get("scientificName", ""))
+        if wiki_ja:
             links.append(
-                f'<a href="https://en.wikipedia.org/wiki/{quote(a["nameEN"], safe="")}" '
+                f'<a href="{esc(wiki_ja)}" '
+                f'target="_blank" rel="noopener" '
+                f'data-link-kind="wiki-ja" '
+                f'aria-label="Wikipedia 日本語版 (新しいタブで開く)">'
+                f'{_icon("book")} Wikipedia (JA) {ext}</a>'
+            )
+        wiki_en = _build_wikipedia_ref("en", a.get("scientificName", ""))
+        if wiki_en:
+            links.append(
+                f'<a href="{esc(wiki_en)}" '
                 f'target="_blank" rel="noopener" '
                 f'data-link-kind="wiki-en" '
                 f'aria-label="Wikipedia English (opens in new tab)">'
                 f'{_icon("book")} Wikipedia (EN) {ext}</a>'
             )
-        links_html = "\n".join(links)
+        links_section = ""
+        if links:
+            links_section = (
+                '<div class="detail-section">'
+                '<h3 data-i18n="linksSection">外部リンク</h3>'
+                '<div class="detail-links">\n' + "\n".join(links) + '\n</div></div>'
+            )
 
         # Description for meta
         ja_ono = a.get("onomatopoeiaJA", "")
@@ -840,7 +867,7 @@ def generate_species_pages(animals, dist_dir):
             "NOTE": note_html,
             "DESCRIPTION": esc(desc),
             "ONO_SECTION": ono_section,
-            "LINKS": links_html,
+            "LINKS_SECTION": links_section,
             "JSON_HEADLINE": json_headline,
             "JSON_DESCRIPTION": json_desc,
             "RELATED_SPECIES": _build_related_html(related, esc),

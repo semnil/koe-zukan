@@ -34,7 +34,7 @@ What `scripts/build.py` puts into `templates/index.html` and `templates/species.
 | `{{NOTE}}` | Notes HTML (empty if none) |
 | `{{DESCRIPTION}}` | meta description |
 | `{{ONO_SECTION}}` | Onomatopoeia section HTML (a `lang` attribute on each `ono-cell-text`) |
-| `{{LINKS}}` | External links HTML (with `aria-label`, `rel="noopener"` and a visual `↗` mark) |
+| `{{LINKS_SECTION}}` | External links section HTML (each link with `aria-label`, `rel="noopener"` and a visual `↗` mark), empty for a species without links |
 | `{{SHARE_BUTTONS}}` | Share buttons HTML (X/Facebook/LINE/copy URL) |
 | `{{RELATED_SPECIES}}` | Related species section HTML |
 | `{{JSON_HEADLINE}}`, `{{JSON_DESCRIPTION}}` | Strings for JSON-LD, escaped with `_json_for_script()` |

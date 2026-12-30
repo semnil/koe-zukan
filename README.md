@@ -36,7 +36,8 @@ koe-zukan/
 │   └── favicon.svg               # Site icon (source of the PWA icons)
 ├── data/
 │   ├── animal-sounds-data.xlsx   # Master data
-│   └── no-audio.json             # taxonCodes with no audio in the Macaulay Library
+│   ├── no-audio.json             # taxonCodes with no audio in the Macaulay Library
+│   └── wikipedia.json            # Wikipedia article titles of each species
 ├── docs/
 │   ├── templates.md              # Placeholders, UI constants and search fields of the templates
 │   └── templates.ja.md

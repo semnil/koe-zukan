@@ -34,7 +34,7 @@
 | `{{NOTE}}` | 備考の HTML (無ければ空) |
 | `{{DESCRIPTION}}` | meta description |
 | `{{ONO_SECTION}}` | オノマトペの節の HTML (`ono-cell-text` ごとに `lang` 属性が付く) |
-| `{{LINKS}}` | 外部リンクの HTML (`aria-label`、`rel="noopener"`、目に見える `↗` の印が付く) |
+| `{{LINKS_SECTION}}` | 外部リンクの節の HTML (リンクごとに `aria-label`、`rel="noopener"`、目に見える `↗` の印が付く)。リンクの無い種では空 |
 | `{{SHARE_BUTTONS}}` | 共有ボタンの HTML (X / Facebook / LINE / URL のコピー) |
 | `{{RELATED_SPECIES}}` | 関連種の節の HTML |
 | `{{JSON_HEADLINE}}`, `{{JSON_DESCRIPTION}}` | JSON-LD に入れる文字列。`_json_for_script()` でエスケープする |
